@@ -1,45 +1,6 @@
 @reference "./tailwind.css";
 
-.landing .public-wrap { width: min(100%,1440px); padding-inline: clamp(14px,2.35vw,34px); }
-.landing .ecosystem-map { max-width: 1240px; width: 100%; }
-.landing .landing-header { background: #112f26e8; backdrop-filter: blur(14px); }
-.desktop-landing-nav a { padding-inline: .8rem; border-radius: 8px; }
-.desktop-landing-nav a:is(:hover,:focus-visible,[aria-current=location]) { background: #caefaa17; text-underline-offset: .4em; }
-.landing .ecosystem-login { padding-inline: .82rem; border: 1px solid #648474; border-radius: 8px; }
-.mobile-landing-nav { display: none; }
-.learning-glyphs { @apply absolute pointer-events-none overflow-hidden; inset: 0; z-index: -1; color: #c9efad; }
-.learning-glyphs span { @apply absolute tabular-nums; opacity: .14; font-size: clamp(1.05rem,2vw,2rem); animation: glyph-drift 14s ease-in-out infinite alternate; }
-.glyph-0 { left: 3%; top: 6%; }.glyph-1 { right: 4%; top: 14%; }.glyph-2 { left: 8%; top: 22%; }.glyph-3 { right: 11%; top: 29%; }
-.glyph-4 { left: 5%; top: 43%; }.glyph-5 { right: 3%; top: 44%; }.glyph-6 { left: 19%; top: 10%; }.glyph-7 { right: 21%; top: 8%; }
-.glyph-8 { left: 17%; top: 36%; }.glyph-9 { right: 17%; top: 39%; }.glyph-10 { left: 12%; top: 49%; }.glyph-11 { right: 9%; top: 52%; }
-.learning-glyphs span:nth-child(even) { animation-delay: -6s; }
-@keyframes glyph-drift { to { transform: translate3d(8px,-18px,0) rotate(7deg); } }
-.landing .map-field { min-height: clamp(300px,34vw,465px); }
-.map-core { animation: core-glow 5s ease-in-out infinite alternate; }
-@keyframes core-glow { to { box-shadow: 0 1px 36px #d8f59a71; } }
-.map-node { min-height: 44px; text-decoration: none; }
-.map-rail-link { @apply flex items-center gap-2 min-h-11; text-decoration: none; padding-inline: .4rem; border-radius: 6px; }
-.map-rail-link:hover,.map-node[data-hot=true] { background: #456451; outline: 1px solid var(--discipline); }
-.map-node[data-hot=true] { z-index: 3; }
-.orbit-pause { @apply min-h-11; border: 1px solid #638370; border-radius: 8px; background: transparent; padding-inline: .7rem; color: inherit; }
-@supports (offset-path: ellipse(36% 37% at 50% 50%)) {
-  .landing .map-node,.orbit-particle { position: absolute; left: 0; top: 0; transform: none; offset-path: ellipse(36% 37% at 50% 50%); offset-rotate: 0deg; animation: orbit-travel 80s linear infinite; }
-  .landing .map-node-0 { animation-delay: -43s; }
-  .landing .map-node-1 { animation-delay: -61s; }
-  .landing .map-node-2 { animation-delay: -24s; }
-  .landing .map-node-3 { animation-delay: -9s; }
-  .landing .map-node-4 { animation-delay: -75s; }
-  .orbit-particle { width: 6px; height: 6px; border-radius: 50%; background: #d4f79b; pointer-events: none; }
-  .orbit-particle-a { animation-duration: 32s; }
-  .orbit-particle-b { offset-path: ellipse(30% 30% at 50% 50%); animation-duration: 39s; animation-direction: reverse; }
-  .ecosystem-map:is(:hover,:focus-within,[data-paused=true]) :is(.map-node,.orbit-particle) { animation-play-state: paused; }
-}
-@keyframes orbit-travel { to { offset-distance: 100%; } }
-.landing .ecosystem-footer > .public-wrap:first-child { grid-template-columns: 1.35fr 1fr 1fr 1fr; }
-.landing .ecosystem-footer { background: #102a22; }
-.landing .ecosystem-footer .footer-credit { @apply flex flex-wrap justify-between; gap: .6rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #456756; }
 .knowledge-slide { animation: knowledge-in .32s ease-out both; min-height: 384px; }
-.desktop-landing-nav a[aria-current=location] { text-decoration: underline; text-decoration-color: var(--color-lime-brand); }
 .knowledge-slide .knowledge-subject { color: var(--color-lime-brand); font-weight: 800; margin-top: .85rem; }
 .knowledge-slide h2 { margin-top: .15rem; }
 .knowledge-controls { @apply flex flex-wrap; gap: .35rem; margin-block: .7rem; }
@@ -101,21 +62,9 @@ input.lab-input[type=number] { width: 4.5rem; }
 
 @media (max-width: 900px) { .dashboard-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); } }
 @media (max-width: 740px) {
- .landing .desktop-landing-nav { display: none; }
- .landing .landing-nav { position: relative; display: flex; justify-content: space-between; gap: .45rem; }
- .landing .landing-nav .ecosystem-primary { font-size: .76rem; padding-inline: .55rem; }
- .mobile-landing-nav { display: block; }
- .mobile-landing-nav summary { @apply flex items-center min-h-11; cursor: pointer; padding-inline: .35rem; color: var(--color-lime-brand); }
- .mobile-landing-nav nav { padding: .65rem .9rem; position: absolute; z-index: 6; inset: 100% 0 auto auto; flex-direction: column; background: var(--color-forest-panel); border: 1px solid #668772; border-radius: 9px; }
- .landing .ecosystem-footer > .public-wrap:first-child { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .new-lab-grid,.dashboard-lists { grid-template-columns: 1fr; }
- .learning-glyphs span { opacity: .08; }
- .landing .map-node { offset-path: ellipse(31% 37% at 50% 50%); font-size: .72rem; max-width: 32%; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
- .learning-glyphs span,.map-core,.knowledge-slide { animation: none; }
- .landing .map-node,.orbit-particle { animation-play-state: paused; }
- .orbit-pause { display: none; }
 }
 
 .reaction-timeline { max-width: 100%; margin-block: .75rem .4rem; }

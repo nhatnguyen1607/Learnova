@@ -29,6 +29,7 @@ export function EcosystemMap({ items }: { items:MapItem[] }) {
           <ellipse cx="400" cy="200" rx="242" ry="118" fill="none" stroke="#a3cca5" strokeOpacity=".23" strokeDasharray="4 7"/>
         </svg>
         <span className="orbit-particle orbit-particle-a" aria-hidden="true"/><span className="orbit-particle orbit-particle-b" aria-hidden="true"/>
+        <span className="orbit-particle orbit-particle-c" aria-hidden="true"/><span className="orbit-radar" aria-hidden="true"/>
         <div className="map-core" aria-hidden="true"><Mark/><span>Learnova</span></div>
         {items.map((item,index)=><Link className={'map-node map-node-'+index+' '+item.tone} data-hot={hot===item.id} aria-label={item.title+' · '+item.description} key={item.id} href={item.href} prefetch={false} {...interact(item)}><i/>{item.title}</Link>)}
       </div>

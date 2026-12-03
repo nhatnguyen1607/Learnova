@@ -1,11 +1,12 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { refresh, revalidatePath } from 'next/cache';
 import { validStudyItem } from '@/lib/study-items';
 import { readStudySession } from '@/lib/study-session';
 import { redirect } from 'next/navigation';
 import { isLessonId, lessons } from '@/lib/lessons';
 import { studyPath } from '@/lib/study-path';
+import { isProfileGrade, isProfileSubject, profileNameLimit, type ProfileState } from '@/lib/study-profile';
 import { supabaseServer } from '@/lib/supabase';
 
 export type AuthState = { error?: string; message?: string };
@@ -66,6 +67,24 @@ export async function signOut() {
   const result = await client?.auth.signOut({ scope: 'local' });
   if (result?.error) redirect('/tai-khoan?signout=error');
   redirect('/');
+}
+
+export async function updateStudyProfile(_: ProfileState, form: FormData): Promise<ProfileState> {
+  const name = String(form.get('displayName') ?? '').trim().replace(/\s+/gu, ' ');
+  const grade = String(form.get('grade') ?? '');
+  const subject = String(form.get('subject') ?? '');
+  if (!name || name.length > profileNameLimit) return { error: `Tên hiển thị cần từ 1 đến ${profileNameLimit} ký tự.` };
+  if (!isProfileGrade(grade) || !isProfileSubject(subject)) return { error: 'Hãy chọn lớp và môn học trong danh sách.' };
+
+  const session = await readStudySession();
+  if (!session) return { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để lưu hồ sơ.' };
+  const { error } = await session.client.auth.updateUser({ data: {
+    display_name: name, study_grade: grade || null, favorite_subject: subject || null,
+  } });
+  if (error) return { error: 'Chưa lưu được hồ sơ. Hãy thử lại.' };
+
+  refresh();
+  return { profile: { name, grade, subject } };
 }
 
 export type SaveResult = 'saved' | 'guest' | 'failed';

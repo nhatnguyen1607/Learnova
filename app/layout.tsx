@@ -5,6 +5,7 @@ import './landing.css';
 import './study.css';
 import './ecosystem.css';
 import './upgrade.css';
+import './workspace.css';
 
 export const metadata: Metadata = {
   title: { default: 'Learnova — Hệ sinh thái học tập trực quan', template: '%s · Learnova' },

@@ -28,6 +28,15 @@ const questions = [
   ['Điện thoại có dùng được mô phỏng không?', 'Đồ thị 2D dùng được trên điện thoại và máy tính. Mô hình 3D cần trình duyệt hỗ trợ WebGL.'],
 ];
 
+const glyphs = ['∫', 'π', 'F = ma', 'Ω', 'H₂O', 'λ', 'mol', '⬡', '∑', 'Δ', 'f′(x)', '1831 ─ 1869'];
+
+function LearningGlyphs({ band = false }: { band?: boolean }) {
+  const symbols = band ? ['∑', 'λ', 'H₂O', 'π', 'Δ', 'mol'] : glyphs;
+  return <div className={band ? 'learning-glyphs learning-glyphs-band' : 'learning-glyphs'} data-landing-parallax aria-hidden="true">
+    {symbols.map((symbol, index) => <span key={symbol} className={'glyph-' + index}>{symbol}</span>)}
+  </div>;
+}
+
 export default function Landing() {
   return <ScrollReveal>
     <header className="landing-header"><div className="scroll-meter" aria-hidden="true"><span/></div><div className="public-wrap landing-nav">
@@ -39,7 +48,7 @@ export default function Landing() {
     </div></header>
     <main id="noi-dung" tabIndex={-1}>
       <section className="public-wrap ecosystem-hero" aria-labelledby="landing-title">
-        <div className="learning-glyphs" aria-hidden="true">{['∫','π','F = ma','Ω','H₂O','λ','mol','⬡','∑','Δ','f′(x)','1831 ─ 1869'].map((symbol, i) => <span key={symbol} className={'glyph-' + i}>{symbol}</span>)}</div>
+        <LearningGlyphs/>
         <h1 id="landing-title">Nhiều môn học.<br/>Một nơi để khám phá.</h1>
         <p>Learnova là hệ sinh thái học tập trực quan dành cho học sinh trung học. Khám phá kiến thức theo từng môn, thực hành với mô phỏng và theo dõi tiến độ của mình.</p>
         <div className="flex flex-wrap items-center justify-center gap-[.65rem]"><Link className="btn ecosystem-primary" href="/home" prefetch={false}>Vào phòng học</Link><a className="btn ecosystem-secondary" href="#mon-hoc">Khám phá các môn</a></div>
@@ -47,45 +56,66 @@ export default function Landing() {
       </section>
       <section id="he-sinh-thai" className="public-wrap ecosystem-section" data-reveal>
         <div className="ecosystem-heading"><h2>Từ khám phá đến vận dụng</h2><p>Chọn môn, thử điều mình chưa hiểu và ghi lại phần đã làm chủ.</p></div>
-        <div className="ecosystem-workflows">{workflows.map(([icon,title,body,href,label]) => <article key={title}>
+        <div className="ecosystem-workflows">{workflows.map(([icon,title,body,href,label]) => <article key={title} data-reveal-item>
           <span className="workflow-icon"><WorkspaceIcon name={icon}/></span><h3>{title}</h3><p>{body}</p>
           {href.startsWith('/') ? <Link href={href} prefetch={false}>{label}</Link> : <a href={href}>{label}</a>}
         </article>)}</div>
       </section>
-      <section id="mon-hoc" className="ecosystem-band" data-reveal><div className="public-wrap ecosystem-section">
-        <div className="ecosystem-heading"><h2>Mỗi môn, một cách tiếp cận</h2><p>Đồ thị để nhìn ra quy luật, mô hình để quan sát hiện tượng, tư liệu để đặt sự kiện vào bối cảnh.</p></div>
-        <div className="ecosystem-catalog">
-          {active.map((item) => <Link className={'ecosystem-subject ' + item.tone} href={'/mon-hoc/' + item.id} prefetch={false} key={item.id}>
-            <span className="subject-accent"><WorkspaceIcon name={item.tone}/></span><small>Đang mở · {item.count} bài</small>
-            <h3>{item.title}</h3><p>{item.description}</p><span className="subject-action">Vào môn học</span>
-          </Link>)}
-          {upcoming.map((item) => <article className={'ecosystem-subject ' + item.tone} key={item.id}>
-            <span className="subject-accent" aria-hidden="true"><i/></span><small>Trong lộ trình</small><h3>{item.title}</h3><p>{item.description}</p>
-          </article>)}
+      <section id="mon-hoc" className="ecosystem-band ecosystem-catalog-band" data-reveal>
+        <LearningGlyphs band/>
+        <div className="public-wrap ecosystem-section">
+          <div className="ecosystem-heading"><h2>Mỗi môn, một cách tiếp cận</h2><p>Đồ thị để nhìn ra quy luật, mô hình để quan sát hiện tượng, tư liệu để đặt sự kiện vào bối cảnh.</p></div>
+          <div className="ecosystem-catalog">
+            <div className="catalog-open" role="group" aria-label="Môn học đang mở">
+              {active.map(item => <Link className={'ecosystem-subject ' + item.tone} href={'/mon-hoc/' + item.id} prefetch={false} key={item.id} data-reveal-item>
+                <div className="subject-meta"><span className="subject-accent"><WorkspaceIcon name={item.tone}/></span><small>Đang mở · {item.count} bài</small></div>
+                <h3>{item.title}</h3><p>{item.description}</p>
+                <span className="subject-action">Vào môn học <WorkspaceIcon name="arrow"/></span>
+              </Link>)}
+            </div>
+            <div className="catalog-upcoming" role="group" aria-label="Môn học trong lộ trình">
+              {upcoming.map(item => <article className={'ecosystem-subject ' + item.tone} key={item.id} data-reveal-item>
+                <div className="subject-meta"><span className="subject-accent"><WorkspaceIcon name={item.tone === 'nature' ? 'compass' : 'clock'}/></span>
+                  <small>Trong lộ trình</small></div>
+                <h3>{item.title}</h3><p>{item.description}</p>
+              </article>)}
+            </div>
+          </div>
         </div>
-      </div></section>
+      </section>
       <section id="cach-hoc" className="public-wrap ecosystem-section ecosystem-method" data-reveal>
         <div><h2>Tự tìm câu trả lời</h2><p>Một nhịp học có thể áp dụng khi chuyển từ môn này sang môn khác.</p></div>
-        <ol>{steps.map(([title, detail]) => <li key={title}><h3>{title}</h3><p>{detail}</p></li>)}</ol>
+        <ol className="ecosystem-steps" role="list">{steps.map(([title, detail], index) => <li key={title} data-reveal-item>
+          <span className="ecosystem-step-index" aria-hidden="true">{index + 1}</span>
+          <h3>{title}</h3><p>{detail}</p>
+        </li>)}</ol>
         <LandingDemo/>
       </section>
-      <section id="lo-trinh" className="ecosystem-band ecosystem-roadmap" data-reveal><div className="public-wrap ecosystem-section">
+      <section id="lo-trinh" className="ecosystem-band ecosystem-roadmap" data-reveal><LearningGlyphs band/><div className="public-wrap ecosystem-section">
         <div><h2>Learnova đang mở rộng</h2><p>Định hướng tiếp theo là bổ sung học liệu theo môn và hỗ trợ học sinh đặt câu hỏi ngay tại nội dung đang xem.</p></div>
-        <article><h3>Gia sư AI theo ngữ cảnh</h3><p>Trong lộ trình. Gia sư sẽ dựa trên bài đang học và chỉ ra phần kiến thức để học sinh tự đối chiếu.</p></article>
+        <article className="roadmap-ai" data-reveal-item>
+          <h3><span className="ai-icon"><WorkspaceIcon name="spark"/></span>Gia sư AI theo ngữ cảnh</h3>
+          <p>Trong lộ trình. Gia sư sẽ dựa trên bài bạn học để chỉ ra kiến thức có thể dùng.</p>
+          <div className="ai-exchange" aria-label="Ví dụ hội thoại">
+            <small>Ví dụ hội thoại</small>
+            <p className="ai-question">Vì sao tầm xa lại thay đổi theo góc ném?</p>
+            <p className="ai-answer">Hãy giữ nguyên tốc độ, thử 30° và 60° rồi so sánh tầm xa.</p>
+          </div>
+        </article>
       </div></section>
       <section id="cau-hoi" className="public-wrap ecosystem-section ecosystem-faq" data-reveal>
-        <h2>Câu hỏi thường gặp</h2><div>{questions.map(([q,a]) => <details key={q}><summary>{q}<WorkspaceIcon name="chevron"/></summary><p>{a}</p></details>)}</div>
+        <h2>Câu hỏi thường gặp</h2><div>{questions.map(([q,a]) => <details key={q} data-reveal-item><summary>{q}<WorkspaceIcon name="chevron"/></summary><p>{a}</p></details>)}</div>
       </section>
-      <section className="public-wrap ecosystem-final-wrap" data-reveal><div className="ecosystem-final">
+      <section className="public-wrap ecosystem-final-wrap" data-reveal><div className="ecosystem-final" data-reveal-item>
         <h2>Môn nào khiến bạn tò mò nhất?</h2><p>Chọn một môn và bắt đầu từ câu hỏi bạn muốn hiểu.</p>
         <div className="flex flex-wrap items-center justify-center gap-[.65rem]"><Link className="btn ecosystem-primary" href="/dang-ky" prefetch={false}>Tạo tài khoản</Link><Link className="btn ecosystem-secondary" href="/home" prefetch={false}>Vào phòng học</Link></div>
       </div></section>
     </main>
     <footer className="ecosystem-footer"><div className="public-wrap">
       <div><Link href="/" className="brand public-brand"><Mark/>Learnova</Link><p>Hệ sinh thái học tập trực quan dành cho học sinh trung học.</p></div>
-      <div><strong>Môn học</strong>{active.map(item=><Link key={item.id} href={'/mon-hoc/'+item.id} prefetch={false}>{item.title}</Link>)}<a href="#lo-trinh">Lộ trình</a></div>
+      <div><strong>Môn học</strong>{active.map(item=><Link key={item.id} href={'/mon-hoc/'+item.id} prefetch={false}>{item.title}{item.id === 'hoa-hoc' && <span className="footer-new">Mới</span>}</Link>)}<a href="#lo-trinh">Lộ trình</a></div>
       <div><strong>Khám phá</strong><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#cach-hoc">Cách học</a><a href="#cau-hoi">Câu hỏi thường gặp</a></div>
       <div><strong>Tài khoản</strong><Link href="/dang-nhap" prefetch={false}>Đăng nhập</Link><Link href="/dang-ky" prefetch={false}>Đăng ký</Link><Link href="/home" prefetch={false}>Vào phòng học</Link></div>
-    </div><div className="public-wrap footer-credit"><small>© 2026 Learnova</small><small>Toán · Vật lý · Hóa học</small></div></footer>
+    </div><div className="public-wrap footer-credit"><small>© 2026 Learnova</small></div></footer>
   </ScrollReveal>;
 }

@@ -1,24 +1,29 @@
 import { LessonCards, ProgressSummary } from '@/components/study-cards';
 import { lessons } from '@/lib/lessons';
 import { loadStudyDashboard } from '@/lib/study-progress';
-import { requireStudySession } from '@/lib/study-session';
-import { signOut } from '@/app/actions';
+import { readStudyIdentity, requireStudySession } from '@/lib/study-session';
+import { profileInitials, studyProfile } from '@/lib/study-profile';
+import { StudyProfileForm } from '@/components/study-profile-form';
 
 export const metadata = { title: 'Hồ sơ học tập', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function Account({ searchParams }: { searchParams: Promise<{ signout?: string }> }) {
   const session = await requireStudySession('/tai-khoan');
-  const [data, { signout }] = await Promise.all([loadStudyDashboard(session), searchParams]);
+  const [data, identity, { signout }] = await Promise.all([loadStudyDashboard(session), readStudyIdentity(), searchParams]);
   const { progress } = data;
   const items = Object.entries(lessons);
-  const email = session.email ?? '';
+  const email = identity?.email ?? session.email ?? '';
+  const profile = identity?.profile ?? studyProfile();
   return <section className="wrap account study-area">
     <h1>Hồ sơ học tập</h1>
-    <section className="study-profile" aria-label="Thông tin tài khoản">
-      <div className="study-profile-id"><span className="study-avatar" aria-hidden="true">{email.charAt(0).toUpperCase() || 'L'}</span>
-        <div><h2>Tài khoản Learnova</h2>{email && <p>{email}</p>}</div></div>
-      <form action={signOut}><button className="btn btn-ghost">Đăng xuất</button></form>
+    <section className="study-profile" aria-labelledby="study-profile-title">
+      <div className="study-profile-id">
+        <span className="workspace-avatar study-avatar" aria-hidden="true">{profileInitials(profile.name, email)}</span>
+        <div><h2 id="study-profile-title">Thông tin cá nhân</h2>{email && <p>{email}</p>}</div>
+      </div>
+      {!identity?.available && <p className="status error" role="alert">Chưa tải được thông tin cá nhân. Hãy tải lại trang để chỉnh sửa.</p>}
+      <StudyProfileForm profile={profile} available={identity?.available ?? false}/>
     </section>
     {signout === 'error' && <p className="status error" role="alert">Chưa đăng xuất được. Hãy thử lại.</p>}
     {progress ? <div className="profile-progress"><ProgressSummary completed={progress.size} total={items.length}/></div>

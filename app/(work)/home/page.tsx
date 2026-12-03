@@ -8,7 +8,7 @@ import { WorkspaceIcon } from '@/components/visuals';
 import { isLessonId, lessons, lessonsForSubject, subjects, type LessonId, type SubjectId } from '@/lib/lessons';
 import { loadStudyDashboard } from '@/lib/study-progress';
 import { lessonHref, validStudyItem } from '@/lib/study-items';
-import { requireStudySession } from '@/lib/study-session';
+import { readStudyIdentity, requireStudySession } from '@/lib/study-session';
 
 export const metadata = { title: 'Trang chủ học tập' };
 const courses = (Object.keys(subjects) as SubjectId[]).map(id => ({ id, ...subjects[id], route: lessonsForSubject(id) }));
@@ -28,7 +28,7 @@ function ActivityRow({ id, lesson, item }: { id: string; lesson: (typeof lessons
 
 export default async function StudyHome() {
   const session = await requireStudySession('/home');
-  const data = await loadStudyDashboard(session);
+  const [data, identity] = await Promise.all([loadStudyDashboard(session), readStudyIdentity()]);
   const { progress, preferences, viewed, streak, week } = data;
   const last = preferences?.last_lesson_id;
   const recommendations = courses.flatMap(({ route }) => route.filter(([id]) => !progress?.has(id)).slice(0, 1));
@@ -37,7 +37,7 @@ export default async function StudyHome() {
   const nextLesson = next && isLessonId(next) ? lessons[next] : undefined;
   const explored = new Set([...viewed.map(row => row.lesson_id), ...(progress?.keys() ?? [])]);
   const studiedToday = week.some(day => day.today && day.active);
-  const name = session.email?.split('@')[0];
+  const name = identity?.profile.name || session.email?.split('@')[0];
 
   return <HomeMotion><section className="wrap home study-area home-dashboard" aria-labelledby="home-title">
     <header className="study-welcome home-welcome" data-home-reveal="hero">
