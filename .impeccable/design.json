@@ -1,0 +1,22 @@
+{
+  "name": "Learnova",
+  "tokens": {
+    "colors": {
+      "paper": "#f5f6f0",
+      "ink": "#142a22",
+      "accent": "#d5f99c",
+      "brand": "#12382b",
+      "math": "#55368c",
+      "physics": "#813e17",
+      "sidebar": "#172520",
+      "sidebarActive": "#30483b"
+    },
+    "typography": {
+      "font": "Manrope Variable"
+    },
+    "shape": {
+      "cardRadius": "12px",
+      "controlRadius": "9px"
+    }
+  }
+}

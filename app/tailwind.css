@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@source "../components";
+
+@theme static {
+  --font-manrope: "Manrope Variable", system-ui, sans-serif;
+  --color-paper: #f5f6f0;
+  --color-surface: #fff;
+  --color-ink: #142a22;
+  --color-muted: #52635a;
+  --color-divider: #d9e2d7;
+  --color-forest: #172520;
+  --color-forest-deep: #112f26;
+  --color-forest-panel: #213e32;
+  --color-forest-raised: #254738;
+  --color-forest-border: #456756;
+  --color-on-forest: #f3fbef;
+  --color-on-forest-muted: #c4dccd;
+  --color-lime-brand: #d5f99c;
+  --color-lime-soft: #e2f8ba;
+  --color-brand: #2f7855;
+  --color-brand-mark: #3d815f;
+}
