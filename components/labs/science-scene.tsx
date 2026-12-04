@@ -1,15 +1,16 @@
 'use client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowHelper, Color, Group, Vector3 } from 'three';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowHelper, Color, Euler, Group, InstancedMesh, Matrix4, Vector3 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LeftHand, RightHand } from './hand-model';
 import type { SolidReaction } from '@/lib/solid-reactions';
 import { SolidReactionScene } from './solid-reaction-scene';
 import type { ReactionEffect } from '@/lib/chemistry-reactions';
+import { molecularColors, shellRadius, type MolecularElement } from '@/lib/chemistry-display';
 
 export type XYZ = [number, number, number];
-export type Atom = { position: XYZ; element: 'C' | 'O' | 'H' };
+export type Atom = { position: XYZ; element: MolecularElement };
 export type Bond = [number, number, number?];
 export type Model =
   | { kind:'solid'; shape:number; radius:number; height:number; transparent:boolean; section:boolean }
@@ -17,7 +18,8 @@ export type Model =
   | { kind:'magnetic'; field:number; current:number; grip:boolean; coil:boolean }
   | { kind:'reaction'; effect:ReactionEffect; color:string; progress:number; flame:boolean; base:string }
   | { kind:'solid-reaction'; sample:SolidReaction; progress:number; converted:number }
-  | { kind:'molecule'; atoms:Atom[]; bonds:Bond[] };
+  | { kind:'molecule'; atoms:Atom[]; bonds:Bond[] }
+  | { kind:'atomic-shells'; shells: number[] };
 
 function CameraControls() {
   const { camera,gl,invalidate }=useThree();
@@ -139,19 +141,61 @@ function Reaction({ model }: { model: Extract<Model,{kind:'reaction'}> }) {
 }
 
 function Molecule({ model }: { model:Extract<Model,{kind:'molecule'}> }) {
-  const colors={C:'#424c51',O:'#d75256',H:'#fbfff6'};
-  return <group position={[0,.95,0]}>
-    {model.atoms.map(({position,element},i)=><mesh key={i} position={position}><sphereGeometry args={[element==='H'?.12:.21,20,16]}/><meshStandardMaterial color={colors[element]}/></mesh>)}
-    {model.bonds.flatMap(([a,b,count=1])=>{
-      const start=model.atoms[a].position,end=model.atoms[b].position;
-      const offset=new Vector3(1,0,0).cross(new Vector3(end[0]-start[0],end[1]-start[1],end[2]-start[2]));
-      if(offset.length()<.01)offset.set(0,1,0);
-      offset.normalize();
-      return Array.from({length:count},(_,i)=>{
-        const shift=(i-(count-1)/2)*.095;
-        return <Rod key={a+'-'+b+'-'+i} a={start.map((v,k)=>v+offset.getComponent(k)*shift) as XYZ} b={end.map((v,k)=>v+offset.getComponent(k)*shift) as XYZ} color="#798980"/>;
-      });
+  return <group position={[0,.75,0]}>
+    {model.atoms.map(({position,element},i)=><mesh key={i} position={position}>
+      <sphereGeometry args={[element === 'H' ? .09 : .145, 18, 12]}/><meshStandardMaterial color={molecularColors[element]}/>
+    </mesh>)}
+    {model.bonds.map(([a,b,order=1])=>{
+      const start = new Vector3(...model.atoms[a].position), end = new Vector3(...model.atoms[b].position);
+      const direction = end.clone().sub(start).normalize();
+      const offset = direction.clone().cross(Math.abs(direction.y) < .8 ? new Vector3(0,1,0) : new Vector3(1,0,0)).normalize();
+      const lanes = Math.ceil(order);
+      return <group key={`${a}-${b}`}>{Array.from({ length: lanes }, (_, i) => {
+        const shift = (i - (lanes - 1) / 2) * .085;
+        const p = start.clone().addScaledVector(offset, shift);
+        const q = end.clone().addScaledVector(offset, shift);
+        if (order === 1.5 && i === 1) return <group key={i}>{[.10, .38, .66].map(t =>
+          <Rod key={t} a={p.clone().lerp(q,t).toArray()} b={p.clone().lerp(q,t+.17).toArray()} color="#65756b" r={.017}/>
+        )}</group>;
+        return <Rod key={i} a={p.toArray()} b={q.toArray()} color="#65756b" r={order === 1 ? .028 : .02}/>;
+      })}</group>;
     })}
+  </group>;
+}
+
+function AtomicShells({ shells }: { shells: number[] }) {
+  const electrons = useRef<InstancedMesh>(null);
+  const invalidate = useThree(state => state.invalidate);
+  const rings = useMemo(() => shells.map((count, index) => ({
+    count, radius: shellRadius(index, shells.length),
+    rotation: new Euler(.32 + index * .41, .17 + index * .52, index * .28),
+  })), [shells]);
+  const total = shells.reduce((sum, count) => sum + count, 0);
+
+  useLayoutEffect(() => {
+    if (!electrons.current) return;
+    const matrix = new Matrix4();
+    let index = 0;
+    rings.forEach(({ count, radius, rotation }, layer) => {
+      for (let i = 0; i < count; i++) {
+        const angle = i * Math.PI * 2 / count + layer * .46;
+        const point = new Vector3(radius * Math.cos(angle), radius * Math.sin(angle), 0).applyEuler(rotation);
+        electrons.current?.setMatrixAt(index++, matrix.makeTranslation(point.x, point.y, point.z));
+      }
+    });
+    electrons.current.instanceMatrix.needsUpdate = true;
+    electrons.current.computeBoundingSphere();
+    invalidate();
+  }, [rings, invalidate]);
+
+  return <group position={[0,.75,0]}>
+    <mesh><sphereGeometry args={[.28, 28, 20]}/><meshStandardMaterial color="#a4406c" roughness={.54}/></mesh>
+    {rings.map(({ radius, rotation }, index) =>
+      <mesh key={index} rotation={rotation}><torusGeometry args={[radius,.011,6,72]}/><meshBasicMaterial color="#709483"/></mesh>
+    )}
+    <instancedMesh ref={electrons} args={[undefined, undefined, total]}>
+      <sphereGeometry args={[shells.length < 4 ? .072 : .054, 12, 8]}/><meshStandardMaterial color="#277359"/>
+    </instancedMesh>
   </group>;
 }
 
@@ -159,15 +203,17 @@ export default function ScienceScene({ model,fallback }: { model:Model; fallback
   const animated = useMotionPreference();
   const plays=animated&&model.kind==='circuit'&&model.current>0;
   const isHotSample = model.kind === 'solid-reaction';
+  const showsGrid = model.kind !== 'atomic-shells' && model.kind !== 'molecule';
   return <Canvas frameloop={plays?'always':'demand'} camera={{position:model.kind==='magnetic'?[-3.4,3.4,5.4]:[4,3.2,5.6],fov:42}} dpr={[1,1.35]} fallback={fallback}>
     <color attach="background" args={[isHotSample ? '#223129' : '#eff5eb']}/><ambientLight intensity={1.45}/><directionalLight position={[5,7,3]} intensity={2}/>
-    <CameraControls/><gridHelper args={isHotSample ? [10,16,'#62776a','#3b5042'] : [10,16,'#a7bcad','#d9e5da']}/>
+    <CameraControls/>{showsGrid && <gridHelper args={isHotSample ? [10,16,'#62776a','#3b5042'] : [10,16,'#a7bcad','#d9e5da']}/>}
     {model.kind==='solid'&&<Solid model={model}/>}
     {model.kind==='circuit'&&<Circuit model={model}/>}
     {model.kind==='magnetic'&&<Magnetic model={model}/>}
     {model.kind==='reaction'&&<Reaction model={model}/>}
     {model.kind==='solid-reaction'&&<SolidReactionScene sample={model.sample} progress={model.progress} converted={model.converted}/>}
     {model.kind==='molecule'&&<Molecule model={model}/>}
+    {model.kind==='atomic-shells'&&<AtomicShells shells={model.shells}/>}
   </Canvas>;
 }
 

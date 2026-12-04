@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { recordStudyView } from '@/app/actions';
-import { lessonHref } from '@/lib/study-items';
 
 export function StudyView({ lesson }: { lesson: string }) {
   const recorded = useRef(false);
@@ -14,7 +13,9 @@ export function StudyView({ lesson }: { lesson: string }) {
 }
 
 export function useStudyItem(lesson: string, initial: string) {
-  const [selected, setSelected] = useState(initial);
+  const [selection, setSelection] = useState({ initial, item: initial });
+  const selected = selection.initial === initial ? selection.item : initial;
+  if (selection.initial !== initial) setSelection({ initial, item: selected });
   const recorded = useRef('');
   useEffect(() => {
     if (recorded.current === selected) return;
@@ -22,7 +23,9 @@ export function useStudyItem(lesson: string, initial: string) {
     void recordStudyView(lesson, selected, new Date().toISOString()).catch(() => false);
   }, [lesson, selected]);
   return [selected, (item: string) => {
-    window.history.replaceState(null, '', lessonHref(lesson, item));
-    setSelected(item);
+    const url = new URL(window.location.href);
+    url.searchParams.set('muc', item);
+    window.history.replaceState(null, '', url);
+    setSelection({ initial, item });
   }] as const;
 }

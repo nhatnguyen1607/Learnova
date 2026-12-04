@@ -1,15 +1,8 @@
-export const molecules = [
-  ['mol-metan','Metan','CH₄','Ankan','109,5°','Khí không màu. Metan cháy trong oxy tạo CO₂ và nước.'],
-  ['mol-etan','Etan','CH₃–CH₃','Ankan','≈109,5°','Khí không màu. Hai nhóm metyl nối với nhau qua liên kết đơn.'],
-  ['mol-etilen','Etilen','CH₂=CH₂','Anken','≈120°','Có liên kết đôi. Phản ứng cộng làm màu brom nhạt dần.'],
-  ['mol-axetilen','Axetilen','HC≡CH','Ankin','180°','Liên kết ba làm hai carbon và hai hiđro nằm gần trên một đường thẳng.'],
-  ['mol-benzen','Benzen','C₆H₆','Aren','120°','Vòng phẳng sáu carbon với electron π giải tỏa trên toàn vòng.'],
-  ['mol-etanol','Etanol','CH₃CH₂OH','Ancol','≈109,5° tại C','Chất lỏng trộn lẫn với nước. Nhóm hydroxyl tạo liên kết hiđro.'],
-  ['mol-axetic','Axit axetic','CH₃COOH','Axit cacboxylic','≈120° tại C=O','Axit yếu có trong giấm. Có thể este hóa với etanol.'],
-  ['mol-etyl-axetat','Etyl axetat','CH₃COOCH₂CH₃','Este','≈120° tại C=O','Chất lỏng dễ bay hơi. Thủy phân trong kiềm tạo muối axetat và etanol.'],
-] as const;
+import { compoundById } from './organic-catalog';
+import { elementById } from './periodic-table';
+
 export const concepts = [
-  ['concept-nguyen-tu','Nguyên tử','Hạt nhân chứa proton và nơtron. Electron được mô tả bằng lớp và orbital. Số proton Z xác định nguyên tố.'],
+  ['concept-nguyen-tu','Nguyên tử','Số proton Z trong hạt nhân xác định nguyên tố. Các đồng vị có thể khác nhau về số nơtron. Electron được mô tả bằng lớp và orbital.'],
   ['concept-phan-tu','Phân tử','Một nhóm nguyên tử liên kết, như H₂O và CO₂. NaCl rắn tạo mạng ion, được mô tả bằng đơn vị công thức.'],
   ['concept-mol','Số mol và khối lượng mol','Một mol chứa đúng 6,02214076 × 10²³ thực thể. Khối lượng mol M tính theo g/mol.'],
   ['concept-oxit','Oxit','Hợp chất hai nguyên tố, trong đó có oxy. CO₂ là oxit axit, CaO là oxit bazơ.'],
@@ -22,8 +15,8 @@ export function validStudyItem(lesson: string, item: unknown): item is string {
   if (typeof item !== 'string') return false;
   switch (lesson) {
     case 'phan-ung-hoa-hoc': return /^rx-(?:0[0-9][0-9]|100)$/.test(item) && item !== 'rx-000';
-    case 'hoa-huu-co': return molecules.some(([id]) => id === item);
-    case 'khai-niem-hoa-hoc': return concepts.some(([id]) => id === item);
+    case 'hoa-huu-co': return compoundById.has(item);
+    case 'khai-niem-hoa-hoc': return elementById.has(item) || concepts.some(([id]) => id === item);
     default: return false;
   }
 }

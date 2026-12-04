@@ -141,7 +141,7 @@ export const lessons = {
     "subjectId": "hoa-hoc",
     "title": "Hóa học hữu cơ",
     "category": "Phân tử 3D",
-    "description": "So sánh cấu trúc, nhóm chức và liên kết của tám chất hữu cơ.",
+    "description": "Khám phá cấu trúc, nhóm chức và liên kết của hơn 100 chất hữu cơ qua hình 2D và 3D.",
     "question": "Liên kết giữa hai nguyên tử carbon của axetilen là gì?",
     "options": [
       "Liên kết ba",

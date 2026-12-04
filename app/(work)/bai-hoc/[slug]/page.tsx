@@ -9,11 +9,13 @@ import { Projectile } from '@/components/projectile';
 import { Quiz } from '@/components/quiz';
 
 import { StudyView } from '@/components/study-view';
-import { ChemistryBasics, OrganicChemistry, ReactionLibrary } from '@/components/labs/chemistry-labs';
+import { ChemistryBasics, ReactionLibrary } from '@/components/labs/chemistry-labs';
+import { OrganicChemistry } from '@/components/labs/organic-lab';
 import { FunctionGrapher, VectorLab } from '@/components/labs/math-plots';
 import { InclinedPlane, SpringOscillator } from '@/components/labs/motion-labs';
 import { Circuit3D, MagneticForce, SolidGeometry } from '@/components/labs/spatial-labs';
-import { concepts, lessonHref, molecules, validStudyItem } from '@/lib/study-items';
+import { concepts, lessonHref, validStudyItem } from '@/lib/study-items';
+import { organicCompounds } from '@/lib/organic-catalog';
 import type { LessonId } from '@/lib/lessons';
 import { lessonNotes } from '@/lib/lesson-notes';
 
@@ -25,7 +27,7 @@ const labs: Record<LessonId, React.ComponentType<{ initial: string }>> = {
   'phan-ung-hoa-hoc': ReactionLibrary, 'hoa-huu-co': OrganicChemistry, 'khai-niem-hoa-hoc': ChemistryBasics,
 };
 const defaultItems: Partial<Record<LessonId,string>> = {
-  'phan-ung-hoa-hoc': 'rx-001', 'hoa-huu-co': molecules[0][0], 'khai-niem-hoa-hoc': concepts[0][0],
+  'phan-ung-hoa-hoc': 'rx-001', 'hoa-huu-co': organicCompounds[0].id, 'khai-niem-hoa-hoc': concepts[0][0],
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -47,7 +49,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     <nav className="study-crumb" aria-label="Đường dẫn"><Link href="/home">Trang chủ</Link><Link href={'/mon-hoc/' + lesson.subjectId}>{subject.title}</Link><span aria-current="page">{lesson.title}</span></nav>
     <header className="lesson-heading lesson-title"><span className="study-subject-tag">{subject.title}</span><h1>{lesson.title}</h1><p>{lesson.description}</p></header>
     {!initial && <StudyView key={slug} lesson={slug}/>}
-    <Lab key={slug + '-' + initial} initial={initial}/>
+    <Lab key={slug} initial={initial}/>
     <section className="takeaway" aria-labelledby="takeaway-title">
       <h2 id="takeaway-title"><WorkspaceIcon name="book"/>Điều cần nhớ</h2>
       <div className="lesson-notes">

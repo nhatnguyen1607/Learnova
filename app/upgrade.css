@@ -60,6 +60,97 @@ input.lab-input[type=number] { width: 4.5rem; }
 .organic-trial>span,.indicator-sample { width: 50px; height: 34px; border: 1px solid #98a89c; border-radius: 6px; }
 .formula-examples span { padding: .65rem; background: #e9f3ed; border-radius: 7px; }
 
+.chemistry-basics .new-lab-grid { grid-template-columns: minmax(0, 1fr); }
+.chemistry-basics .new-lab-controls { grid-row: 1; }
+.chemistry-concepts { @apply flex flex-wrap list-none m-0 p-0; gap: .32rem .5rem; padding-bottom: .8rem; border-bottom: 1px solid var(--study-line); }
+.chemistry-concepts button, .periodic-views button {
+  min-height: 44px; padding: .35rem .66rem; border: 1px solid var(--study-line);
+  border-radius: 7px; background: #fff; color: var(--ink); font-weight: 740; font-size: .85rem;
+}
+.chemistry-concepts button:hover, .periodic-views button:hover { border-color: #8da798; }
+.chemistry-concepts button[aria-pressed=true] { background: var(--tint); color: var(--tone); border-color: #dfb6c7; }
+.periodic-views button[aria-pressed=true] { background: #e6f0e5; color: #24563f; border-color: #9ab7a2; }
+.chemistry-concept-description { margin-block: .35rem .85rem; }
+.periodic-lab { container-type: inline-size; }
+.periodic-heading, .periodic-views, .organic-selection { @apply flex flex-wrap items-center; gap: .4rem .75rem; }
+.periodic-heading, .organic-selection { justify-content: space-between; margin: .5rem 0 .65rem; }
+.periodic-heading h3, .organic-selection h3 { font-size: 1.35rem; }
+.periodic-heading h3 span { margin-inline-start: .45rem; font-size: .82rem; color: var(--muted); font-weight: 730; letter-spacing: 0; }
+.periodic-toolbar { @apply grid; grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr); gap: .6rem .8rem; margin-bottom: .72rem; }
+.periodic-scroll-tip { margin-bottom: .4rem; }
+@container (min-width: 58rem) {
+  .periodic-scroll-tip { display: none; }
+}
+.periodic-scroll { overflow-x: auto; padding: .23rem; scroll-padding-inline: .4rem; }
+.periodic-grid {
+  @apply grid;
+  min-width: 57rem;
+  grid-template-columns: 1.4rem repeat(18, minmax(2.7rem, 1fr));
+  grid-template-rows: 1.3rem repeat(7, minmax(3.3rem, auto)) .42rem repeat(2, minmax(3.3rem, auto));
+  gap: .24rem;
+}
+.periodic-axis, .periodic-series { @apply grid place-items-center tabular-nums; color: var(--muted); font-weight: 750; font-size: .7rem; }
+.periodic-series { border: 1px dashed #aebfb1; border-radius: 5px; }
+[data-family=alkali] { --element-tint:#f8e1e7; --element-ink:#802b4c; }
+[data-family=earth] { --element-tint:#fae7d7; --element-ink:#763a1c; }
+[data-family=transition] { --element-tint:#e9e5f8; --element-ink:#503776; }
+[data-family=post] { --element-tint:#f4e7ee; --element-ink:#704565; }
+[data-family=metalloid] { --element-tint:#fbefcc; --element-ink:#664c15; }
+[data-family=nonmetal] { --element-tint:#dcefe1; --element-ink:#235a3a; }
+[data-family=halogen] { --element-tint:#d9f0ed; --element-ink:#145d56; }
+[data-family=noble] { --element-tint:#e3edfb; --element-ink:#2f5285; }
+[data-family=lanthanide] { --element-tint:#f2e8de; --element-ink:#724b32; }
+[data-family=actinide] { --element-tint:#e8edd9; --element-ink:#495728; }
+.periodic-cell {
+  @apply grid text-left min-w-0;
+  align-content: center; position: relative; gap: .05rem; min-height: 48px;
+  padding: .25rem .28rem; border: 1px solid transparent; border-radius: 5px;
+  color: var(--element-ink); background: var(--element-tint); line-height: 1.17;
+}
+.periodic-cell:hover { border-color: var(--element-ink); }
+.periodic-cell[aria-pressed=true] { border-color: var(--element-ink); outline: 1px solid var(--element-ink); outline-offset: -2px; }
+.periodic-cell:focus-visible { outline: 2px solid #19634b; outline-offset: 1px; z-index: 1; }
+.periodic-cell small { font-size: .63rem; font-weight: 730; }
+.periodic-cell strong { font-size: 1rem; }
+.periodic-cell > span { @apply truncate; font-size: .63rem; }
+.periodic-results {
+  @apply grid; grid-template-columns: repeat(auto-fill, minmax(min(92px, 100%), 1fr));
+  gap: .38rem; max-height: 21rem; overflow: auto; padding: .22rem; margin-top: .35rem;
+}
+.periodic-results .periodic-cell { padding: .32rem .44rem; }
+.periodic-results .periodic-cell > span { font-size: .71rem; }
+.periodic-legend { @apply flex flex-wrap list-none p-0; gap: .25rem .9rem; margin-block: .5rem 0; }
+.periodic-legend li { @apply inline-flex items-center; gap: .28rem; color: var(--element-ink); font-size: .74rem; white-space: nowrap; }
+.periodic-legend li::before { content: ''; width: .61rem; height: .61rem; background: var(--element-tint); border: 1px solid currentColor; border-radius: 3px; }
+.periodic-selection {
+  @apply grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: .9rem 1.2rem;
+  padding-top: .95rem; margin-top: .95rem; border-top: 1px solid var(--study-line);
+}
+.periodic-selection > * { min-width: 0; }
+.periodic-selection .lab-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.periodic-selected-heading { @apply flex items-center; gap: .65rem; }
+.periodic-selected-symbol { @apply grid place-items-center flex-none; width: 2.9rem; height: 2.9rem; border-radius: 8px; font-size: 1.3rem; background: var(--element-tint); color: var(--element-ink); }
+.periodic-selected-heading h4 { margin: 0; font-size: 1.16rem; line-height: 1.24; }
+.periodic-configuration { font-size: .9rem; margin-block: .5rem .37rem; }
+.periodic-configuration strong { display: block; font-size: 1rem; }
+.periodic-diagram, .molecular-plot { height: clamp(224px, 27vw, 355px); }
+.organic-selection { margin: 0 0 .25rem; min-height: 44px; }
+.organic-selection input { accent-color: var(--green); }
+.organic-list { max-height: 26rem; }
+.organic-list button { grid-template-columns: minmax(0, 1fr) auto; }
+.organic-list button > span { color: #415f4e; font-size: .84rem; font-weight: 720; }
+.organic-list button > small { color: var(--muted); grid-column: 1 / -1; }
+.organic-note { margin-top: .35rem; }
+@media (max-width: 740px) {
+  .periodic-selection { grid-template-columns: minmax(0, 1fr); }
+  .organic-library .new-lab-controls { grid-row: 1; }
+  .organic-list { max-height: 12.5rem; }
+}
+@media (max-width: 470px) {
+  .periodic-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .periodic-scroll-tip { max-width: 36ch; }
+}
+
 @media (max-width: 900px) { .dashboard-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); } }
 @media (max-width: 740px) {
  .new-lab-grid,.dashboard-lists { grid-template-columns: 1fr; }
