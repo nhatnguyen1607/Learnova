@@ -23,4 +23,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/home', '/mon-hoc/:path*', '/bai-hoc/:path*', '/tai-khoan', '/dang-nhap'] };
+export const config = { matcher: ['/home', '/mon-hoc/:path*', '/bai-hoc/:path*', '/tai-khoan', '/dang-nhap', '/game-sinh-ton', '/api/forest-save'] };

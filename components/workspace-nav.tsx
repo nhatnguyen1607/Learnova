@@ -29,6 +29,11 @@ function SidebarLinks({ pathname, onNavigate, compact = false }: { pathname: str
         </Link></li>;
       })}
     </ul>
+    <Link className="workspace-link workspace-forest-link" href="/game-sinh-ton" onClick={onNavigate}
+      title={compact ? 'Game sinh tồn' : undefined} prefetch={false}>
+      <span className="workspace-symbol workspace-symbol-home"><WorkspaceIcon name="compass"/></span>
+      <span className="workspace-link-text">Game sinh tồn</span>
+    </Link>
   </nav>;
 }
 

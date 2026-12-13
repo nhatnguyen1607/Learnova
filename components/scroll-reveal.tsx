@@ -12,7 +12,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
     const track = element.querySelector<HTMLElement>('.scroll-meter span');
     const header = element.querySelector('header');
     const menu = element.querySelector<HTMLDetailsElement>('.mobile-landing-nav');
-    const links = [...element.querySelectorAll<HTMLAnchorElement>('.desktop-landing-nav a')];
+    const links = [...element.querySelectorAll<HTMLAnchorElement>('.desktop-landing-nav a[href^="#"]')];
     const sections = links.map(link => element.querySelector<HTMLElement>(link.hash));
     const parallax = [...element.querySelectorAll<HTMLElement>('[data-landing-parallax]')];
     const revealTargets = [...element.querySelectorAll('[data-reveal], [data-reveal-item]')];

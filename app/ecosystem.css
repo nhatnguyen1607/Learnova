@@ -210,6 +210,28 @@
   .ecosystem-map:has(.map-field:hover,.map-rail:hover) { --orbit-state: paused; }
 }
 
+.landing-forest { padding-bottom: clamp(2.9rem,7vw,6.45rem); }
+.landing #game-sinh-ton { scroll-margin-top: 4rem; }
+.landing-forest-feature {
+  display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); overflow: hidden;
+  background: #1d392e; border: 1px solid #4b6b56; border-radius: 16px;
+}
+.landing-forest-copy { align-self: center; padding: clamp(1.25rem,4vw,3.25rem); }
+.landing-forest-copy h2 { font-size: clamp(2rem,4.15vw,3.7rem); color: #fbf3da; text-wrap: balance; }
+.landing-forest-copy p { max-width: 43ch; margin-top: .78rem; color: #d5dec6; }
+.landing-forest-copy ul { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; padding: 0; margin: 1.06rem 0 1.22rem; list-style: none; }
+.landing-forest-copy li { display: flex; align-items: center; gap: .35rem; color: #eed1a2; font-size: .88rem; font-weight: 740; }
+.landing-forest-copy li svg { width: 17px; height: 17px; }
+.landing .landing-forest-cta { gap: .65rem; background: #f0bd77; border-color: #f0bd77; color: #262c21; }
+.landing .landing-forest-cta:hover { background: #ffcd89; border-color: #ffcd89; }
+.landing .landing-forest-cta:focus-visible { outline-color: #ffcd89; }
+.landing-forest-copy .landing-forest-note { margin-top: .48rem; font-size: .79rem; }
+.landing-forest-image { display: block; width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 53% center; }
+@media (max-width: 740px) {
+  .landing-forest-feature { grid-template-columns: minmax(0,1fr); }
+  .landing-forest-image { height: auto; min-height: 0; aspect-ratio: 16/10; }
+}
+
 .landing .ecosystem-method { grid-template-columns: minmax(0,1fr); gap: clamp(1.25rem,3vw,2.4rem); }
 .ecosystem-method > div:first-child { max-width: 53ch; }
 .ecosystem-method ol.ecosystem-steps { position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.8rem,2vw,1.5rem); padding: 0; list-style: none; }
@@ -277,7 +299,11 @@
   .landing .landing-nav .ecosystem-primary { font-size: .81rem; padding-inline: .56rem; }
   .landing .landing-nav .ecosystem-login { display: none; }
   .mobile-landing-nav { display: block; }
-  .mobile-landing-nav summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; padding-inline: .36rem; color: #1f5038; font-weight: 760; }
+  .mobile-landing-nav summary { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: #1f5038; border: 1px solid #c3d4c5; border-radius: 9px; list-style: none; }
+  .mobile-landing-nav summary::-webkit-details-marker { display: none; }
+  .mobile-landing-nav summary svg { width: 22px; height: 22px; }
+  .mobile-landing-nav summary:hover, .mobile-landing-nav[open] summary { background: #e0ebdc; }
+  .mobile-landing-nav:not([open]) summary svg:last-child, .mobile-landing-nav[open] summary svg:first-child { display: none; }
   .mobile-landing-nav nav { display: flex; align-items: stretch; flex-direction: column; padding: .38rem .75rem; position: absolute; z-index: 6; inset: calc(100% + 1px) .6rem auto auto; background: #f5f6ef; border: 1px solid #c3d4c5; border-radius: 9px; box-shadow: 0 7px 18px #0b211d38; }
   .mobile-landing-nav:not([open]) > nav { display: none; }
   .mobile-landing-nav nav a { color: #204b36; }

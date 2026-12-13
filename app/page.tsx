@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { EcosystemMap } from '@/components/ecosystem-map';
 import { LandingDemo } from '@/components/landing-demo';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { Mark, WorkspaceIcon } from '@/components/visuals';
 import { lessonsForSubject, subjects, type SubjectId } from '@/lib/lessons';
+import forestAdventure from './_assets/forest-adventure.webp';
 
 const active = (Object.keys(subjects) as SubjectId[]).map((id) => ({ id, ...subjects[id], count: lessonsForSubject(id).length }));
 const upcoming = [
@@ -41,10 +43,20 @@ export default function Landing() {
   return <ScrollReveal>
     <header className="landing-header"><div className="scroll-meter" aria-hidden="true"><span/></div><div className="public-wrap landing-nav">
       <Link className="brand public-brand" href="/"><Mark/>Learnova</Link>
-      <nav className="desktop-landing-nav" aria-label="Điều hướng trang giới thiệu"><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#mon-hoc">Môn học</a><a href="#cach-hoc">Cách học</a></nav>
-      <div className="flex items-center gap-[.65rem]"><Link href="/dang-nhap" className="ecosystem-login" prefetch={false}>Đăng nhập</Link>
-        <Link href="/home" className="btn ecosystem-primary" prefetch={false}>Vào phòng học</Link></div>
-      <details className="mobile-landing-nav"><summary>Menu</summary><nav aria-label="Điều hướng điện thoại"><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#mon-hoc">Môn học</a><a href="#cach-hoc">Cách học</a><Link href="/dang-nhap">Đăng nhập</Link></nav></details>
+      <nav className="desktop-landing-nav" aria-label="Điều hướng trang giới thiệu"><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#game-sinh-ton">Game sinh tồn</a><a href="#mon-hoc">Môn học</a><a href="#cach-hoc">Cách học</a></nav>
+      <div className="flex items-center gap-[.45rem] min-[781px]:gap-[.65rem]">
+        <Link href="/dang-nhap" className="ecosystem-login" prefetch={false}>Đăng nhập</Link>
+        <Link href="/home" className="btn ecosystem-primary" prefetch={false}>Vào phòng học</Link>
+        <details className="mobile-landing-nav">
+          <summary aria-label="Điều hướng trang giới thiệu">
+            <WorkspaceIcon name="menu"/><WorkspaceIcon name="close"/>
+          </summary>
+          <nav aria-label="Điều hướng điện thoại">
+            <a href="#he-sinh-thai">Hệ sinh thái</a><a href="#game-sinh-ton">Game sinh tồn</a><a href="#mon-hoc">Môn học</a><a href="#cach-hoc">Cách học</a>
+            <Link href="/dang-nhap">Đăng nhập</Link>
+          </nav>
+        </details>
+      </div>
     </div></header>
     <main id="noi-dung" tabIndex={-1}>
       <section className="public-wrap ecosystem-hero" aria-labelledby="landing-title">
@@ -60,6 +72,28 @@ export default function Landing() {
           <span className="workflow-icon"><WorkspaceIcon name={icon}/></span><h3>{title}</h3><p>{body}</p>
           {href.startsWith('/') ? <Link href={href} prefetch={false}>{label}</Link> : <a href={href}>{label}</a>}
         </article>)}</div>
+      </section>
+      <section id="game-sinh-ton" className="public-wrap landing-forest" aria-labelledby="landing-forest-title" data-reveal>
+        <div className="landing-forest-feature">
+          <div className="landing-forest-copy">
+            <h2 id="landing-forest-title">10 ngày trong rừng</h2>
+            <p>Trong game sinh tồn 3D này, bạn bị lạc sau một trận mưa. Đọc bản đồ và thử mô hình để tìm đường về trạm kiểm lâm.</p>
+            <ul>
+              <li><WorkspaceIcon name="compass"/>50 tình huống</li>
+              <li><WorkspaceIcon name="account"/>4 nhân vật</li>
+            </ul>
+            <Link className="btn landing-forest-cta" href="/game-sinh-ton" prefetch={false}>
+              Vào game <WorkspaceIcon name="arrow"/>
+            </Link>
+            <p className="landing-forest-note">Đăng nhập để chơi và lưu tiến độ.</p>
+          </div>
+          <Image
+            className="landing-forest-image"
+            src={forestAdventure}
+            alt="Nhân vật Thảo Vy gặp cô kiểm lâm bên các mốc trong khu rừng 3D"
+            sizes="(max-width: 740px) calc(100vw - 28px), (max-width: 1440px) 53vw, 760px"
+          />
+        </div>
       </section>
       <section id="mon-hoc" className="ecosystem-band ecosystem-catalog-band" data-reveal>
         <LearningGlyphs band/>
@@ -114,7 +148,7 @@ export default function Landing() {
     <footer className="ecosystem-footer"><div className="public-wrap">
       <div><Link href="/" className="brand public-brand"><Mark/>Learnova</Link><p>Hệ sinh thái học tập trực quan dành cho học sinh trung học.</p></div>
       <div><strong>Môn học</strong>{active.map(item=><Link key={item.id} href={'/mon-hoc/'+item.id} prefetch={false}>{item.title}{item.id === 'hoa-hoc' && <span className="footer-new">Mới</span>}</Link>)}<a href="#lo-trinh">Lộ trình</a></div>
-      <div><strong>Khám phá</strong><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#cach-hoc">Cách học</a><a href="#cau-hoi">Câu hỏi thường gặp</a></div>
+      <div><strong>Khám phá</strong><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#game-sinh-ton">Game sinh tồn</a><a href="#cach-hoc">Cách học</a><a href="#cau-hoi">Câu hỏi thường gặp</a></div>
       <div><strong>Tài khoản</strong><Link href="/dang-nhap" prefetch={false}>Đăng nhập</Link><Link href="/dang-ky" prefetch={false}>Đăng ký</Link><Link href="/home" prefetch={false}>Vào phòng học</Link></div>
     </div><div className="public-wrap footer-credit"><small>© 2026 Learnova</small></div></footer>
   </ScrollReveal>;

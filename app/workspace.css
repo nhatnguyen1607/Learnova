@@ -47,6 +47,8 @@ html:has(.workspace) .skip { z-index: 20; position: fixed; }
 .workspace-group { color: #b9cfc0; font-size: .75rem; font-weight: 780; line-height: 1.4; margin: 1rem .68rem .22rem; }
 .workspace-subjects { @apply list-none m-0 p-0; }
 .workspace-subjects li + li { margin-block-start: .2rem; }
+.workspace-forest-link { margin-top:.72rem; }
+.workspace-forest-link .workspace-symbol { color:#f4d395; background:#e6bd7028; }
 .workspace-link, .workspace-toggle {
   @apply relative inline-flex items-center min-h-11 no-underline;
   border-radius: 8px;

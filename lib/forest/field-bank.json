@@ -1,0 +1,1355 @@
+{
+  "name": "Learnova — 10 ngày trong rừng: ngân hàng câu hỏi",
+  "schemaVersion": 1,
+  "language": "vi",
+  "counts": {
+    "dakLuaPattern": 26,
+    "supplementalPattern": 3,
+    "originalEnrichment": 21
+  },
+  "notes": [
+    "Dữ liệu biên tập, chưa tích hợp vào game. scenarioId khớp tài liệu thiết kế đã bàn giao.",
+    "dakLuaPattern: bám dạng hoặc nội dung được chỉ rõ từ đề công khai Đắk Lua, không sao chép nguyên văn. supplementalPattern: tài liệu trường khác. originalEnrichment: câu tự soạn không gán nguồn đề.",
+    "gradeBand là gợi ý biên tập, không phải xác nhận học kỳ hoặc ma trận chính thức. Ref trong sourceLocator trỏ vào số câu của tài liệu nguồn nếu có.",
+    "Đừng hiển thị solution hoặc khóa đáp án trước lượt thử. Đáp án mở dùng tiêu chí chấm; không so khớp chuỗi với đáp án mẫu. Trong tuyến chính không yêu cầu lượng giác ném xiên hoặc công thức tối ưu góc kéo."
+  ],
+  "sources": {
+    "M6": {
+      "label": "Toán 6, giữa HK I",
+      "document": "ĐỀ THI GIỮA HỌC KỲ 1 LỚP 6 TN-TL.doc",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi-Toan-hoc/De-thi-Toan.html"
+    },
+    "M7": {
+      "label": "Toán 7, giữa HK I",
+      "document": "ĐỀ THI GIỮA HỌC KỲ 1 LỚP 7 TN-TL.doc",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi-Toan-hoc/De-thi-Toan.html"
+    },
+    "M8": {
+      "label": "Toán 8, giữa HK I",
+      "document": "KT GIỮA KÌ 1 - TOÁN 8 23 - 24 .docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi-Toan-hoc/De-thi-Toan.html"
+    },
+    "M9": {
+      "label": "Toán 9, giữa HK I",
+      "document": "KIEM TRA GIỮA KỲ I TOÁN 9  2023-2024.doc",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi-Toan-hoc/De-thi-Toan.html"
+    },
+    "K6-I": {
+      "label": "KHTN 6, giữa HK I",
+      "document": "De KHTN 6-Giua ki 1-23-24.docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi/De-kiem-tra-mon-Khoa-hoc-tu-nhien.html"
+    },
+    "K6-II": {
+      "label": "KHTN 6, giữa HK II",
+      "document": "ĐỀ giua ki 2 - KHTN 6 - 2023-2024.docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi/De-kiem-tra-mon-Khoa-hoc-tu-nhien.html"
+    },
+    "K7-I": {
+      "label": "KHTN 7, giữa HK I",
+      "document": "Đề kiểm tra giữa kì I KHTN 7.docx nh 2023-2024.docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi/De-kiem-tra-mon-Khoa-hoc-tu-nhien.html"
+    },
+    "K7-II": {
+      "label": "KHTN 7, giữa HK II",
+      "document": "thi giữa kì 2  môn KHTN 7.docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi/De-kiem-tra-mon-Khoa-hoc-tu-nhien.html"
+    },
+    "K8-I": {
+      "label": "KHTN 8, giữa HK I",
+      "document": "MÔN KHTN 8 GIŨA KÌ 1..docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi/De-kiem-tra-mon-Khoa-hoc-tu-nhien.html"
+    },
+    "K8-II": {
+      "label": "KHTN 8, giữa HK II",
+      "document": "để ktg kỳ 2 môn khtn 8 hoá.docx",
+      "url": "https://c23daklua.edu.vn/courseware/Ngan-hang-de-thi/De-kiem-tra-mon-Khoa-hoc-tu-nhien.html"
+    },
+    "LK7": {
+      "label": "THCS Lê Quý Đôn, Hòa Bình · Ôn cuối HK I KHTN 7",
+      "document": "Câu 4–5, tốc độ và đồ thị quãng đường–thời gian",
+      "url": "https://thcslequydon.hoabinh.edu.vn/files/id/3644?download=#page=1"
+    }
+  },
+  "items": [
+    {
+      "scenarioId": "01",
+      "day": 1,
+      "required": true,
+      "gradeBand": "7; mở rộng 10",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "LK7"
+      ],
+      "sourceLocator": "LK7 đồ thị; GDD ném xiên mở rộng",
+      "sourceType": "supplementalPattern",
+      "prompt": "Trên vệt bay thử, sau 0,5 s túi vải đã dịch ngang 3 m. Tính tốc độ theo phương ngang trong đoạn này.",
+      "grading": {
+        "type": "numeric",
+        "value": 6,
+        "unit": "m/s",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "6 m/s; 3 ÷ 0,5.",
+      "gameAction": "Chọn hai mốc trên đồ thị ngang, nhập kết quả rồi mới so hai quỹ đạo ném. Dùng dây vẫn qua được. Không bắt học công thức ném xiên ở tuyến THCS.",
+      "title": "Ba lô trên cành"
+    },
+    {
+      "scenarioId": "02",
+      "day": 1,
+      "required": true,
+      "gradeBand": "6–7 (ôn)",
+      "subject": "Toán / Địa lí",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; tỷ lệ bản đồ",
+      "sourceType": "originalEnrichment",
+      "prompt": "Bản đồ tỷ lệ 1:2.000. Hai cọc cách nhau 4 cm trên bản đồ. Khoảng cách trên thực địa là bao nhiêu mét?",
+      "grading": {
+        "type": "numeric",
+        "value": 80,
+        "unit": "m",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "80 m; 4 × 2.000 cm = 8.000 cm.",
+      "gameAction": "Kéo thước giữa hai cọc, nhập khoảng cách để đặt vòng tìm kiếm.",
+      "title": "Cọc vàng ở đâu?"
+    },
+    {
+      "scenarioId": "03",
+      "day": 1,
+      "required": false,
+      "gradeBand": "6",
+      "subject": "KHTN",
+      "level": "Thông hiểu",
+      "format": "4 lựa chọn",
+      "sourceIds": [
+        "K6-I"
+      ],
+      "sourceLocator": "K6-I C23 (chọn dụng cụ)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Muốn đo khối lượng của từng túi đồ trước khi xếp ba lô, An chọn dụng cụ nào?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "B",
+        "options": [
+          {
+            "id": "A",
+            "text": "Thước dây"
+          },
+          {
+            "id": "B",
+            "text": "Cân"
+          },
+          {
+            "id": "C",
+            "text": "Đồng hồ"
+          },
+          {
+            "id": "D",
+            "text": "Lực kế."
+          }
+        ]
+      },
+      "solution": "B. Cân đo khối lượng; lực kế đo lực.",
+      "gameAction": "Nhặt đúng dụng cụ rồi kéo các túi lên cân. Cân ba lô trước và sau khi dời một túi.",
+      "title": "Ba lô nghiêng"
+    },
+    {
+      "scenarioId": "04",
+      "day": 1,
+      "required": true,
+      "gradeBand": "6",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "M6"
+      ],
+      "sourceLocator": "M6 C14a (tính tổng thuận tiện)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Ba lô chịu được 6 kg. Ống mẫu 1.250 g, dây 750 g, áo 1.500 g, hộp đồ 2.000 g. Nếu lấy cả bốn món thì còn bao nhiêu gam tải trống?",
+      "grading": {
+        "type": "numeric",
+        "value": 500,
+        "unit": "g",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "500 g; tổng 5.500 g, giới hạn 6.000 g.",
+      "gameAction": "Xếp đồ lên cân, hiện tổng và ô trống còn lại; chấp nhận tổ hợp khác nếu không quá tải ở bước chơi.",
+      "title": "Chọn đồ trước khi trời tối"
+    },
+    {
+      "scenarioId": "05",
+      "day": 1,
+      "required": false,
+      "gradeBand": "7",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "tự luận ngắn",
+      "sourceIds": [
+        "LK7"
+      ],
+      "sourceLocator": "LK7 tốc độ và đồ thị",
+      "sourceType": "supplementalPattern",
+      "prompt": "Đường A dài 180 m, đi với tốc độ 0,6 m/s. Đường B dài 240 m, tốc độ 1 m/s. Chọn đường nhanh hơn và cho biết nhanh hơn bao lâu.",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "B nhanh hơn 60 s; A mất 300 s, B mất 240 s.",
+      "gameAction": "Chạy hai biểu tượng chồng thời gian; lựa chọn đi bộ ảnh hưởng giờ đến trại.",
+      "title": "Hai đoạn đường"
+    },
+    {
+      "scenarioId": "06",
+      "day": 2,
+      "required": true,
+      "gradeBand": "7–8 (gợi ý)",
+      "subject": "Công nghệ / Toán",
+      "level": "Vận dụng",
+      "format": "thao tác + giải thích",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; đối chứng cấu trúc",
+      "sourceType": "originalEnrichment",
+      "prompt": "Hai khung chữ nhật có khớp quay. Chỉ đủ một thanh giằng cho mỗi khung. Hãy đặt thanh sao cho khi thử cùng một lực ngang, khung giữ hình tốt hơn. Giải thích.",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "Nối hai góc đối diện. Thanh chéo chia khung thành hai tam giác; hai đường chéo đều chấp nhận.",
+      "gameAction": "Lắp thanh và chạy cùng tải trên hai cấu hình. Ghi độ biến dạng; không chấm theo một hướng giằng duy nhất.",
+      "title": "Khung đứng hay nghiêng?"
+    },
+    {
+      "scenarioId": "07",
+      "day": 2,
+      "required": true,
+      "gradeBand": "7",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "M7"
+      ],
+      "sourceLocator": "M7 C16a (từ mô hình tính diện tích, không cùng khối)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Mái có hai mặt chữ nhật giống nhau, mỗi mặt dài 2,4 m, rộng 1,5 m theo mặt nghiêng. Cần bao nhiêu mét vuông vải nếu bỏ qua mép gấp?",
+      "grading": {
+        "type": "numeric",
+        "value": 7.2,
+        "unit": "m²",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "7,2 m²; 2 × 2,4 × 1,5.",
+      "gameAction": "Trải phẳng hai tấm mái rồi chọn cuộn vải đủ. Không lấy hình chiếu ngang thay cạnh nghiêng.",
+      "title": "Cắt vải vừa mái"
+    },
+    {
+      "scenarioId": "08",
+      "day": 2,
+      "required": true,
+      "gradeBand": "6–7 (gợi ý)",
+      "subject": "Địa lí / KHTN",
+      "level": "Thông hiểu",
+      "format": "đọc bảng",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; bản đồ cao độ",
+      "sourceType": "originalEnrichment",
+      "prompt": "Sau cùng một trận mưa mô phỏng, điểm A cao 122 m giữ 2 ô nước; B cao 116 m giữ 9 ô; C cao 120 m giữ 3 ô. Nếu chỉ xét lượng nước đọng, chọn vị trí nào?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "A, vì có 2 ô nước đọng, ít nhất. Không suy rộng chỉ từ cao độ.",
+      "gameAction": "Bật lớp mưa và bấm A; đường rút lui vẫn được giữ nếu đổi vị trí.",
+      "title": "Mưa sẽ chảy về đâu?"
+    },
+    {
+      "scenarioId": "09",
+      "day": 2,
+      "required": false,
+      "gradeBand": "8",
+      "subject": "Toán",
+      "level": "Thông hiểu",
+      "format": "4 lựa chọn + thao tác",
+      "sourceIds": [
+        "M8"
+      ],
+      "sourceLocator": "M8 C10 (chọn hình khai triển)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Để làm hộp mẫu kín hình lập phương, chọn bản bìa nào?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "B",
+        "options": [
+          {
+            "id": "A",
+            "text": "Sáu hình vuông một hàng"
+          },
+          {
+            "id": "B",
+            "text": "Bốn hình vuông một hàng, thêm một hình trên và một hình dưới ô thứ hai"
+          },
+          {
+            "id": "C",
+            "text": "Sáu hình vuông thành lưới 2 × 3"
+          },
+          {
+            "id": "D",
+            "text": "Năm hình vuông hình dấu cộng."
+          }
+        ]
+      },
+      "solution": "B. Gấp thành sáu mặt không chồng nhau; D thiếu một mặt.",
+      "gameAction": "Xoay và gấp bản bìa, cho thấy mặt nào chồng hoặc thiếu. Là vật chứa phụ, không đổi mái chính.",
+      "title": "Lắp thùng khô"
+    },
+    {
+      "scenarioId": "10",
+      "day": 2,
+      "required": false,
+      "gradeBand": "6–7 (gợi ý)",
+      "subject": "KHTN / Địa lí",
+      "level": "Thông hiểu",
+      "format": "đọc bảng",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; đọc dữ liệu bóng",
+      "sourceType": "originalEnrichment",
+      "prompt": "Cùng một cọc cho bóng dài 160 cm vào 8 giờ, 55 cm vào 12 giờ, 130 cm vào 16 giờ. Trong ba thời điểm, lúc nào Mặt Trời ở cao nhất so với chân trời?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "12 giờ theo dữ liệu; cùng cọc, bóng ngắn nhất.",
+      "gameAction": "Tua giờ trên cảnh; đánh dấu chỗ phơi không bị khuất theo bản đồ. Không khẳng định mọi nơi luôn đúng 12 giờ.",
+      "title": "Đón nắng sáng"
+    },
+    {
+      "scenarioId": "11",
+      "day": 3,
+      "required": true,
+      "gradeBand": "7",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "M7"
+      ],
+      "sourceLocator": "M7 C17 (phần trăm qua hai lần thay đổi)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Có 2.500 mL nước đóng chai. Ngày đầu dùng 20% lượng ban đầu; ngày sau dùng 25% lượng còn lại. Còn bao nhiêu mL?",
+      "grading": {
+        "type": "numeric",
+        "value": 1500,
+        "unit": "mL",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "1.500 mL; 2.500 × 0,8 × 0,75.",
+      "gameAction": "Chia chai trên timeline và thấy mẫu số thay đổi ở ngày thứ hai. Chỉ dùng nước niêm phong trong game.",
+      "title": "Chia lượng dự trữ"
+    },
+    {
+      "scenarioId": "12",
+      "day": 3,
+      "required": true,
+      "gradeBand": "6",
+      "subject": "KHTN",
+      "level": "Thông hiểu",
+      "format": "số",
+      "sourceIds": [
+        "K6-I"
+      ],
+      "sourceLocator": "K6-I C5/C23 (dụng cụ đo); quy đổi tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Can ghi 1,2 L. Ca định lượng chia theo mL. Hãy đặt vạch tương ứng với 1,2 L.",
+      "grading": {
+        "type": "numeric",
+        "value": 1200,
+        "unit": "mL",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "1.200 mL; nhân 1.000.",
+      "gameAction": "Đặt nhãn đúng vạch, sau đó dùng can cho mẫu ở 13.",
+      "title": "Can bị mất vạch"
+    },
+    {
+      "scenarioId": "13",
+      "day": 3,
+      "required": true,
+      "gradeBand": "6–8 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Thông hiểu",
+      "format": "4 lựa chọn",
+      "sourceIds": [
+        "K8-I"
+      ],
+      "sourceLocator": "K8-I C9 (dung dịch); phần lọc tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Mẫu mô phỏng có cát và chất màu đã hòa tan. Sau khi qua giấy lọc thường, điều nào hợp lý?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "A",
+        "options": [
+          {
+            "id": "A",
+            "text": "Giữ cát, màu hòa tan có thể đi qua"
+          },
+          {
+            "id": "B",
+            "text": "Giữ hết cả hai"
+          },
+          {
+            "id": "C",
+            "text": "Giữ màu, cát đi qua"
+          },
+          {
+            "id": "D",
+            "text": "Nước chắc chắn uống được."
+          }
+        ]
+      },
+      "solution": "A; lọc hạt lơ lửng không chứng minh loại được chất hòa tan hay nước uống an toàn.",
+      "gameAction": "Chạy hai mẫu qua mô-đun, so lượng hạt và màu; không có thao tác uống.",
+      "title": "Mẫu trong nhìn giống nhau"
+    },
+    {
+      "scenarioId": "14",
+      "day": 3,
+      "required": false,
+      "gradeBand": "6 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Nhận biết",
+      "format": "4 lựa chọn",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; chuyển thể",
+      "sourceType": "originalEnrichment",
+      "prompt": "Trên mặt ngoài của khay kính lạnh xuất hiện giọt, khay không rò. Hơi nước quanh khay chuyển từ thể nào sang thể nào?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "B",
+        "options": [
+          {
+            "id": "A",
+            "text": "Lỏng → khí"
+          },
+          {
+            "id": "B",
+            "text": "Khí → lỏng"
+          },
+          {
+            "id": "C",
+            "text": "Rắn → lỏng"
+          },
+          {
+            "id": "D",
+            "text": "Lỏng → rắn."
+          }
+        ]
+      },
+      "solution": "B; đó là ngưng tụ.",
+      "gameAction": "Tua nhiệt độ trong mô hình kín và quan sát giọt. Không gắn nhãn uống được.",
+      "title": "Giọt nước trên kính"
+    },
+    {
+      "scenarioId": "15",
+      "day": 3,
+      "required": false,
+      "gradeBand": "8",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "K8-I"
+      ],
+      "sourceLocator": "K8-I C11/C13 (cân và bình chia độ)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Viên sỏi chìm hoàn toàn trong bình. Mực nước từ 58 mL lên 76 mL. Sỏi có khối lượng 45 g. Tính khối lượng riêng theo g/cm³.",
+      "grading": {
+        "type": "numeric",
+        "value": 2.5,
+        "unit": "g/cm³",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "2,5 g/cm³; V = 18 cm³, D = 45 ÷ 18.",
+      "gameAction": "Đọc hai vạch và cân; lưu V và D vào sổ. Ngày 9 hiển thị chúng là hai thông số khác nhau.",
+      "title": "Vật nhỏ không đều"
+    },
+    {
+      "scenarioId": "16",
+      "day": 4,
+      "required": true,
+      "gradeBand": "6; mở rộng THPT",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "đọc bảng + giải thích",
+      "sourceIds": [
+        "K6-II"
+      ],
+      "sourceLocator": "K6-II C25 (ma sát theo mặt tiếp xúc); góc kéo là mở rộng",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Cùng mẫu xe trượt và góc dây, lực kế đọc 30 N trên mặt nhẵn, 45 N trên mặt nhám, khi kéo đều. Mặt nào cản trượt mạnh hơn và chênh bao nhiêu?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "Mặt nhám, hơn 15 N trong thí nghiệm. Tốc độ không đổi nên độ lớn lực kéo ngang bằng lực cản ngang; ở bản THCS đặt dây nằm ngang.",
+      "gameAction": "Đo ở hai mặt với góc 0°. Chế độ mở rộng khóa mặt phẳng và tải, cho thử các góc dây; không đánh đố bắt học sinh THCS tối ưu góc bằng lượng giác.",
+      "title": "Kéo xiên chiếc xe"
+    },
+    {
+      "scenarioId": "17",
+      "day": 4,
+      "required": true,
+      "gradeBand": "9 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; công cơ học",
+      "sourceType": "originalEnrichment",
+      "prompt": "Đẩy thùng đi 6 m trên ray mô hình với lực không đổi 35 N cùng hướng chuyển động. Công của lực đẩy bằng bao nhiêu?",
+      "grading": {
+        "type": "numeric",
+        "value": 210,
+        "unit": "J",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "210 J; W = F × s.",
+      "gameAction": "Chọn số chỉ lực kế rồi chạy ray; đường vòng vẫn khả dụng, không dạy đường dài luôn tiết kiệm công.",
+      "title": "Đường dốc hay đường tắt?"
+    },
+    {
+      "scenarioId": "18",
+      "day": 4,
+      "required": false,
+      "gradeBand": "8",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "4 lựa chọn + thao tác",
+      "sourceIds": [
+        "K8-II"
+      ],
+      "sourceLocator": "K8-II C10 (đòn bẩy); phương án ròng rọc GDD giữ tùy chọn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Trên mô hình đòn bẩy, muốn giảm lực tay, giữ nguyên vị trí kiện và điểm tựa. Nên ấn",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "B",
+        "options": [
+          {
+            "id": "A",
+            "text": "sát điểm tựa"
+          },
+          {
+            "id": "B",
+            "text": "xa điểm tựa hơn trên cùng phía tay"
+          },
+          {
+            "id": "C",
+            "text": "tại điểm tựa"
+          },
+          {
+            "id": "D",
+            "text": "mọi vị trí như nhau."
+          }
+        ]
+      },
+      "solution": "B. Cánh tay đòn phía tay dài hơn, nên cần ít lực hơn để tạo cùng mômen.",
+      "gameAction": "Chuyển tay nắm trên thanh; không bắt thay phần mô phỏng ròng rọc nếu đã có, coi nó là quan sát thêm.",
+      "title": "Bộ ròng rọc mẫu"
+    },
+    {
+      "scenarioId": "19",
+      "day": 4,
+      "required": true,
+      "gradeBand": "8",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "K8-I"
+      ],
+      "sourceLocator": "K8-I C15–C16 (áp suất và diện tích tiếp xúc)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Kiện tác dụng 120 N lên mặt phẳng. Chuyển sang đáy 0,06 m². Áp suất trung bình lên mặt là bao nhiêu?",
+      "grading": {
+        "type": "numeric",
+        "value": 2000,
+        "unit": "Pa",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "2.000 Pa; p = 120 ÷ 0,06. Với lực như nhau, đáy rộng hơn làm giảm áp suất.",
+      "gameAction": "Đặt kiện nằm bằng mặt đáy rộng lên xe rồi đọc sơ đồ lực. Chỉ dùng công thức trên bề mặt phẳng.",
+      "title": "Kiện cao hay kiện thấp"
+    },
+    {
+      "scenarioId": "20",
+      "day": 4,
+      "required": false,
+      "gradeBand": "6–7 (gợi ý)",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; chu vi và số vòng",
+      "sourceType": "originalEnrichment",
+      "prompt": "Bánh bán kính 0,25 m lăn không trượt đúng 4 vòng. Đi được bao xa? Lấy π = 3,14.",
+      "grading": {
+        "type": "numeric",
+        "value": 6.28,
+        "unit": "m",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "6,28 m; 4 × 2 × 3,14 × 0,25.",
+      "gameAction": "Đánh dấu một chấm trên bánh, đếm số vòng rồi đối chiếu hai vệt đi.",
+      "title": "Hai bánh khác cỡ"
+    },
+    {
+      "scenarioId": "21",
+      "day": 5,
+      "required": true,
+      "gradeBand": "6",
+      "subject": "KHTN",
+      "level": "Thông hiểu",
+      "format": "phân nhóm",
+      "sourceIds": [
+        "K6-II"
+      ],
+      "sourceLocator": "K6-II C24 (phân loại thực vật từ hình)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Bốn thẻ quan sát: A mọc thành thảm, không có rễ thật, không hoa; B có túi bào tử ở dưới lá; C có hạt lộ trên nón; D ra hoa và hạt nằm trong quả. Ghép A–D với rêu, dương xỉ, hạt trần, hạt kín.",
+      "grading": {
+        "type": "matching",
+        "pairs": {
+          "A": "rêu",
+          "B": "dương xỉ",
+          "C": "hạt trần",
+          "D": "hạt kín"
+        }
+      },
+      "solution": "A rêu; B dương xỉ; C hạt trần; D hạt kín.",
+      "gameAction": "Xoay bốn mô hình để nhìn đặc điểm, kéo vào đúng nhãn. Không nếm hoặc hái cây.",
+      "title": "Ba cây cùng màu"
+    },
+    {
+      "scenarioId": "22",
+      "day": 5,
+      "required": true,
+      "gradeBand": "8",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "K8-II"
+      ],
+      "sourceLocator": "K8-II C17 (mật độ quần thể; bài tính mở rộng)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Bốn ô mẫu không chồng lên nhau, mỗi ô 2 m², đếm được 3, 5, 2 và 6 cá thể cùng loài. Mật độ ước tính trong vùng lấy mẫu là bao nhiêu?",
+      "grading": {
+        "type": "numeric",
+        "value": 2,
+        "unit": "cá thể/m²",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "2 cá thể/m²; (3 + 5 + 2 + 6) ÷ 8.",
+      "gameAction": "Đặt ô và đếm đúng loài; bản đồ ghi rõ đây là ước lượng, không là số đếm cả rừng.",
+      "title": "Mật độ ở bìa rừng"
+    },
+    {
+      "scenarioId": "23",
+      "day": 5,
+      "required": false,
+      "gradeBand": "7 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Thông hiểu",
+      "format": "4 lựa chọn",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; sinh sản hữu tính ở thực vật",
+      "sourceType": "originalEnrichment",
+      "prompt": "Trong cảnh mô phỏng, côn trùng mang hạt phấn từ bao phấn hoa A sang đầu nhụy hoa B cùng loài. Đây là",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "C",
+        "options": [
+          {
+            "id": "A",
+            "text": "phát tán hạt"
+          },
+          {
+            "id": "B",
+            "text": "nảy mầm"
+          },
+          {
+            "id": "C",
+            "text": "thụ phấn"
+          },
+          {
+            "id": "D",
+            "text": "thụ tinh."
+          }
+        ]
+      },
+      "solution": "C. Vận chuyển hạt phấn đến đầu nhụy là thụ phấn; chưa chứng minh thụ tinh.",
+      "gameAction": "Tua đường bay và kéo hai thẻ bao phấn/đầu nhụy vào đúng vị trí.",
+      "title": "Ai mang phấn?"
+    },
+    {
+      "scenarioId": "24",
+      "day": 5,
+      "required": true,
+      "gradeBand": "8",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "tự luận ngắn",
+      "sourceIds": [
+        "K8-II"
+      ],
+      "sourceLocator": "K8-II C24 (đề xuất bảo vệ đa dạng sinh học)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Hai lối có sẵn đều tới trại. Lối A đi 5 phút nhưng cắt ngang vùng thực vật đang phục hồi. Lối B đi 8 phút theo đường mòn hiện có. Em chọn lối nào nếu ưu tiên giảm xáo trộn, và theo dõi chỉ số gì để kiểm chứng?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "B; lý do là không cắt qua vùng phục hồi. Chỉ số hợp lệ: diện tích vùng phục hồi bị tuyến cắt qua, hoặc số ô bị giẫm trong mô phỏng.",
+      "gameAction": "Tô vùng chồng lấp trên bản đồ, so trước/sau. Lối B cộng thời gian đúng như bảng.",
+      "title": "Lối ít xáo trộn"
+    },
+    {
+      "scenarioId": "25",
+      "day": 5,
+      "required": false,
+      "gradeBand": "7",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "tự luận ngắn",
+      "sourceIds": [
+        "K7-I"
+      ],
+      "sourceLocator": "K7-I C1/C3 (trình tự đo và tìm hiểu tự nhiên)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Hai khay đất cùng diện tích. Em muốn kiểm tra lớp lá phủ có làm đổi lượng nước chảy tràn. Em chỉ thay đổi gì và cần đo gì?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "Chỉ đổi có/không có lớp lá; giữ loại đất, lượng mưa, thời gian và độ dốc như nhau; đo lượng chảy ra.",
+      "gameAction": "Khóa biến bằng giao diện, chạy hai lượt, nhận bản ghi phục vụ ngày mưa.",
+      "title": "Đất giữ nước ra sao?"
+    },
+    {
+      "scenarioId": "26",
+      "day": 6,
+      "required": true,
+      "gradeBand": "7 (vận dụng liên môn)",
+      "subject": "Toán / KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "LK7"
+      ],
+      "sourceLocator": "LK7 đọc đồ thị; đổi đại lượng",
+      "sourceType": "supplementalPattern",
+      "prompt": "Cảm biến mô phỏng ghi mực nước 18 cm lúc 14:00 và 30 cm lúc 16:00. Trung bình tăng bao nhiêu cm mỗi giờ?",
+      "grading": {
+        "type": "numeric",
+        "value": 6,
+        "unit": "cm/giờ",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "6 cm/giờ; (30 − 18) ÷ 2.",
+      "gameAction": "Kéo con trỏ giữa hai mốc để hiện độ tăng. Lối thấp đóng theo kịch bản; câu này không dùng để khuyên vượt nước.",
+      "title": "Nước đang lên nhanh đến đâu?"
+    },
+    {
+      "scenarioId": "27",
+      "day": 6,
+      "required": false,
+      "gradeBand": "8 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; lực đẩy Ác-si-mét",
+      "sourceType": "originalEnrichment",
+      "prompt": "Một hộp mẫu chiếm chỗ 300 cm³ nước trong bể mô phỏng. Biết trọng lượng riêng nước là 10.000 N/m³. Tính lực đẩy lên hộp.",
+      "grading": {
+        "type": "numeric",
+        "value": 3,
+        "unit": "N",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "3 N; 300 cm³ = 0,0003 m³ và F = dV.",
+      "gameAction": "Đẩy hộp trong bể tĩnh và đọc phần chìm; không dùng vật này chở nhân vật.",
+      "title": "Phao hộp rỗng"
+    },
+    {
+      "scenarioId": "28",
+      "day": 6,
+      "required": true,
+      "gradeBand": "6–7 (vận dụng)",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "tự luận ngắn",
+      "sourceIds": [
+        "K6-I",
+        "K7-I"
+      ],
+      "sourceLocator": "K6-I (vật liệu); K7-I C1/C3 (thí nghiệm đối chứng)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Hai túi dùng cùng loại vải. Túi A còn hở mép, bị ướt sau mưa thử. Túi B bọc kín mép, giữ khô. Em sửa điểm nào trên túi A, và làm sao để lần thử lại so sánh được?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "Chỉnh mép hở; giữ vải, thời lượng, hướng và cường độ mưa giống lần đầu; ghi khô/ướt. Không kết luận mọi kiểu vải đều chống nước.",
+      "gameAction": "Kéo miếng che lên mép rồi chạy lại cùng mưa. Dùng dữ liệu tại 46 và 50.",
+      "title": "Giữ khô túi bản đồ"
+    },
+    {
+      "scenarioId": "29",
+      "day": 6,
+      "required": true,
+      "gradeBand": "8–9 (gợi ý)",
+      "subject": "Toán / Địa lí",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; tỷ số độ dốc",
+      "sourceType": "originalEnrichment",
+      "prompt": "Hai tuyến cùng lên cao 12 m. Tuyến cao A dài 80 m theo phương ngang, B dài 120 m. Tuyến nào ít dốc hơn, và độ dốc phần trăm của tuyến đó là bao nhiêu?",
+      "grading": {
+        "type": "choiceAndNumber",
+        "option": "B",
+        "value": 10,
+        "unit": "%"
+      },
+      "solution": "B, 10%; A là 15%, B là 12 ÷ 120 × 100%.",
+      "gameAction": "Đo quãng ngang trên lát cắt rồi mở tuyến chọn. Nếu hỏi độ dài ngang, không dùng chiều dài theo mặt dốc.",
+      "title": "Lối cao đi qua đâu?"
+    },
+    {
+      "scenarioId": "30",
+      "day": 6,
+      "required": false,
+      "gradeBand": "6",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "K6-I"
+      ],
+      "sourceLocator": "K6-I C17/C23 (cân khối lượng); xử lý số đo tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Miếng vải nặng 85 g trước mưa thử và 117 g sau mưa thử. Giả sử không mất vật liệu, mẫu giữ thêm bao nhiêu gam nước?",
+      "grading": {
+        "type": "numeric",
+        "value": 32,
+        "unit": "g",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "32 g; 117 − 85.",
+      "gameAction": "Cân trước/sau; có thể phơi mô hình để thấy tải giảm, không đổi đáp án của lượt đang chấm.",
+      "title": "Cân đồ trước và sau"
+    },
+    {
+      "scenarioId": "31",
+      "day": 7,
+      "required": true,
+      "gradeBand": "7",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "K7-II"
+      ],
+      "sourceLocator": "K7-II C2/C5/C17 (góc phản xạ)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Trong mô phỏng, tia tới hợp với mặt gương góc 35°. Hãy đặt góc phản xạ đo từ pháp tuyến.",
+      "grading": {
+        "type": "numeric",
+        "value": 55,
+        "unit": "°",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "55°; góc tới với pháp tuyến là 90° − 35°, góc phản xạ bằng góc tới.",
+      "gameAction": "Xoay gương sao cho tia bật tới bảng. Vẽ pháp tuyến và tô rõ đâu là góc 35°, đâu là góc cần trả lời.",
+      "title": "Xoay gương vào bảng thử"
+    },
+    {
+      "scenarioId": "32",
+      "day": 7,
+      "required": true,
+      "gradeBand": "9 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; điện năng",
+      "sourceType": "originalEnrichment",
+      "prompt": "Pin mô phỏng còn 9 Wh. Một lần dùng đèn 3 W trong 2 giờ. Sau lần đó pin còn bao nhiêu Wh? Bỏ qua hao phí.",
+      "grading": {
+        "type": "numeric",
+        "value": 3,
+        "unit": "Wh",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "3 Wh; dùng 3 × 2 = 6 Wh, còn 9 − 6.",
+      "gameAction": "Chọn chế độ sáng, trừ lượng pin khi xác nhận. Giữ cơ chế pin dự phòng của ngày 8.",
+      "title": "Pin đủ cho bao lâu?"
+    },
+    {
+      "scenarioId": "33",
+      "day": 7,
+      "required": false,
+      "gradeBand": "6–9 (liên môn)",
+      "subject": "Công nghệ / Thiết kế",
+      "level": "Vận dụng",
+      "format": "4 lựa chọn",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; tương phản kèm biểu tượng",
+      "sourceType": "originalEnrichment",
+      "prompt": "Bảng sẽ được xem dưới sương và qua chế độ xám. Mẫu nào dễ nhận ra nhất?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "C",
+        "options": [
+          {
+            "id": "A",
+            "text": "Chữ xám nhạt trên nền trắng"
+          },
+          {
+            "id": "B",
+            "text": "Chỉ có hai mảng đỏ và xanh, không ký hiệu"
+          },
+          {
+            "id": "C",
+            "text": "Chữ trắng lớn và mũi tên trắng trên nền đen"
+          },
+          {
+            "id": "D",
+            "text": "Chữ đen rất nhỏ trên nền đen."
+          }
+        ]
+      },
+      "solution": "C. Tương phản sáng–tối cao và không phụ thuộc chỉ vào màu sắc.",
+      "gameAction": "Bật chế độ xám, thử đọc từ điểm cố định rồi gắn mẫu.",
+      "title": "Góc nào đọc được màu?"
+    },
+    {
+      "scenarioId": "34",
+      "day": 7,
+      "required": true,
+      "gradeBand": "7–8 (gợi ý)",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; tỉ lệ mô hình",
+      "sourceType": "originalEnrichment",
+      "prompt": "Một mẫu biển cao 40 cm đọc được ở 4 m. Trong mô hình tỉ lệ nhỏ, muốn giữ cùng tỉ lệ chiều cao biển chia khoảng cách khi lùi ra 6 m, biển cần cao bao nhiêu cm?",
+      "grading": {
+        "type": "numeric",
+        "value": 60,
+        "unit": "cm",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "60 cm; giữ chiều cao/khoảng cách không đổi: 40 × 6 ÷ 4.",
+      "gameAction": "Lùi camera và kéo cạnh biển tới vạch; ghi rõ đây là phép suy ra theo tỉ lệ mô hình, không bảo đảm đọc được thực tế.",
+      "title": "Biển báo nhìn từ đường xa"
+    },
+    {
+      "scenarioId": "35",
+      "day": 7,
+      "required": false,
+      "gradeBand": "8–9",
+      "subject": "KHTN",
+      "level": "Thông hiểu",
+      "format": "đúng/sai",
+      "sourceIds": [
+        "K8-II"
+      ],
+      "sourceLocator": "K8-II C11–C14 (nhận dạng thiết bị điện); mạch song song mở rộng",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Trong mô hình hai bóng giống nhau mắc song song với nguồn lý tưởng, nhận định “mở công tắc riêng của nhánh A thì bóng B vẫn có thể sáng” đúng hay sai? Vì sao?",
+      "grading": {
+        "type": "trueFalseWithReason",
+        "value": true
+      },
+      "solution": "Đúng; nhánh B vẫn có đường mạch kín với nguồn, nếu công tắc tổng còn đóng.",
+      "gameAction": "Mở công tắc nhánh A trong mạch ảo. Không yêu cầu tự đấu nguồn điện thật.",
+      "title": "Bóng đèn nào tắt theo?"
+    },
+    {
+      "scenarioId": "36",
+      "day": 8,
+      "required": true,
+      "gradeBand": "6–7 (liên môn)",
+      "subject": "Toán / Địa lí",
+      "level": "Vận dụng",
+      "format": "đọc sơ đồ",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; đọc lát cắt và đường thẳng",
+      "sourceType": "originalEnrichment",
+      "prompt": "Ở vị trí đường truyền của A đi qua sườn đồi, độ cao đường thẳng là 90 m, sườn đồi là 96 m. Ở B, hai số tương ứng là 107 m và 96 m; mọi đoạn khác đều thoáng. Vị trí nào có đường nhìn không bị sườn chắn?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "B; đường nhìn cao hơn sườn 11 m. A thấp hơn sườn 6 m.",
+      "gameAction": "Kéo điểm phát giả lập; hiện vạch cắt và xác nhận đây là mô hình đường nhìn, không mô phỏng đầy đủ vô tuyến thật.",
+      "title": "Đỉnh cao mà vẫn không thấy"
+    },
+    {
+      "scenarioId": "37",
+      "day": 8,
+      "required": true,
+      "gradeBand": "6–7 (gợi ý)",
+      "subject": "Tin học",
+      "level": "Thông hiểu",
+      "format": "tra bảng",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; đọc mã",
+      "sourceType": "originalEnrichment",
+      "prompt": "Bảng quy ước: ô A dùng 001, B dùng 010, C dùng 101, D dùng 110. Trên bản đồ An ở ô C. Hãy nhập đúng chuỗi ba bit.",
+      "grading": {
+        "type": "exactCode",
+        "value": "101"
+      },
+      "solution": "101; phải tra cột mã của ô C.",
+      "gameAction": "Bật ba công tắc và so mã nhận ở trạm; không yêu cầu chuyển hệ số trong tuyến chính.",
+      "title": "Gửi đúng ô bản đồ"
+    },
+    {
+      "scenarioId": "38",
+      "day": 8,
+      "required": false,
+      "gradeBand": "Mở rộng",
+      "subject": "Tin học",
+      "level": "Vận dụng",
+      "format": "đúng/sai",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; bit chẵn lẻ",
+      "sourceType": "originalEnrichment",
+      "prompt": "Quy ước mã hợp lệ có số bit 1 chẵn. Máy nhận chuỗi 1011. Có cần báo không hợp lệ không? Quy tắc này có bắt được mọi lỗi hai bit không?",
+      "grading": {
+        "type": "twoBooleansWithReason",
+        "values": [
+          true,
+          false
+        ]
+      },
+      "solution": "Có: 1011 có ba bit 1. Không: lật hai bit vẫn bảo toàn tính chẵn lẻ.",
+      "gameAction": "Lật từng bit trên phiên bản ảo; sổ tay hiện ví dụ phát hiện và bỏ sót. Không ảnh hưởng tuyến chính nếu bỏ qua.",
+      "title": "Nhịp bị rơi"
+    },
+    {
+      "scenarioId": "39",
+      "day": 8,
+      "required": true,
+      "gradeBand": "6–9 (liên môn)",
+      "subject": "Tin học",
+      "level": "Vận dụng",
+      "format": "tự luận ngắn",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; kiểm chứng thông tin",
+      "sourceType": "originalEnrichment",
+      "prompt": "Ba thẻ trong game: bản đồ niêm yết ghi mốc trạm ở ô C; bản tin hôm nay nói gặp ở ô C, mái đỏ; bản tin cũ nói ô D. Chọn điểm hẹn được kiểm chứng tốt hơn và nêu hai bằng chứng.",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "Ô C; bảng bản đồ và bản tin hiện tại thống nhất. Tin cũ mâu thuẫn và kém cập nhật.",
+      "gameAction": "Ghim hai nguồn vào nhật ký. Không chấm bằng thao tác chọn ngẫu nhiên một tin.",
+      "title": "Bản tin nào đúng?"
+    },
+    {
+      "scenarioId": "40",
+      "day": 8,
+      "required": false,
+      "gradeBand": "6–7 (gợi ý)",
+      "subject": "Tin học / Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; đại lượng chia tốc độ",
+      "sourceType": "originalEnrichment",
+      "prompt": "Thiết bị mô phỏng gửi 24 ký hiệu với tốc độ đều 4 ký hiệu/giây. Bỏ qua thời gian thiết lập, truyền hết trong mấy giây?",
+      "grading": {
+        "type": "numeric",
+        "value": 6,
+        "unit": "giây",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "6 giây; 24 ÷ 4.",
+      "gameAction": "Xem bộ đếm phát và giữ điện năng dự phòng; đây là dữ liệu hư cấu.",
+      "title": "Gửi trong bao lâu?"
+    },
+    {
+      "scenarioId": "41",
+      "day": 9,
+      "required": true,
+      "gradeBand": "6–7 (liên môn)",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "4 lựa chọn",
+      "sourceIds": [
+        "M6"
+      ],
+      "sourceLocator": "M6 C14a (cộng chi phí; mạng tuyến tự soạn)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Cả hai tuyến đều đi được. Tuyến A gồm 6, 8 và 5 phút. Tuyến B gồm 9 và 8 phút. A hay B nhanh hơn và bao nhiêu?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "B",
+        "options": [
+          {
+            "id": "A",
+            "text": "Tuyến A nhanh hơn 2 phút"
+          },
+          {
+            "id": "B",
+            "text": "Tuyến B nhanh hơn 2 phút"
+          },
+          {
+            "id": "C",
+            "text": "Tuyến A nhanh hơn 4 phút"
+          },
+          {
+            "id": "D",
+            "text": "Bằng nhau."
+          }
+        ]
+      },
+      "solution": "B; tổng A 19 phút, B 17 phút.",
+      "gameAction": "Chạm các đoạn để cộng thời gian. Không cần học thuật toán đồ thị để qua.",
+      "title": "Mô hình mạng đường"
+    },
+    {
+      "scenarioId": "42",
+      "day": 9,
+      "required": true,
+      "gradeBand": "7 (gợi ý)",
+      "subject": "Toán",
+      "level": "Thông hiểu",
+      "format": "đọc bảng",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; xử lý dữ liệu, trung vị được định nghĩa trong câu",
+      "sourceType": "originalEnrichment",
+      "prompt": "Ba lần chạy thử mất 12, 19 và 13 phút. Thiết bị lấy “giá trị ở giữa sau khi sắp tăng dần” làm số đại diện. Đó là bao nhiêu phút?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "13 phút; 12, 13, 19.",
+      "gameAction": "Kéo ba thẻ lên trục; lưu giá trị giữa nhưng không xóa điểm bất thường. Không dùng thuật ngữ trung vị như kiến thức phải biết trước.",
+      "title": "Lần chạy nào đại diện?"
+    },
+    {
+      "scenarioId": "43",
+      "day": 9,
+      "required": false,
+      "gradeBand": "7",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "chọn A/B + thao tác",
+      "sourceIds": [
+        "M7"
+      ],
+      "sourceLocator": "M7 C8 (đọc cạnh hình hộp); kiểm tra kích thước tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Đạo cụ dạng hộp 24 × 8 × 7 cm chỉ được xoay 90° theo các trục, không đặt chéo. Hai hộp có lòng A = 22 × 10 × 9 cm, B = 25 × 9 × 8 cm. Cái nào chứa được đạo cụ?",
+      "grading": {
+        "type": "twoObjects",
+        "correctObjectId": "B"
+      },
+      "solution": "B; mọi cạnh tương ứng lọt sau khi định hướng. A có thể tích lớn hơn đạo cụ nhưng không có cạnh nào đủ dài 24 cm theo cách đặt cho phép.",
+      "gameAction": "Cho xoay theo trục và báo va chạm; theo dõi kích thước riêng, không chỉ thể tích.",
+      "title": "Hộp nào chứa được cả bộ?"
+    },
+    {
+      "scenarioId": "44",
+      "day": 9,
+      "required": true,
+      "gradeBand": "7",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "4 lựa chọn + giải thích",
+      "sourceIds": [
+        "K7-I"
+      ],
+      "sourceLocator": "K7-I C1/C3 (các bước tìm hiểu tự nhiên)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Muốn so hai kiểu đeo ba lô, cặp thử nào công bằng nhất?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "B",
+        "options": [
+          {
+            "id": "A",
+            "text": "Đổi quai và khối lượng"
+          },
+          {
+            "id": "B",
+            "text": "Giữ người, tải, mặt đường, chỉ đổi cách đeo"
+          },
+          {
+            "id": "C",
+            "text": "Đổi cả người và cách đeo"
+          },
+          {
+            "id": "D",
+            "text": "Chỉ thử cách đeo mới."
+          }
+        ]
+      },
+      "solution": "B; giữ các yếu tố khác như nhau để quy khác biệt quan sát cho biến đang thử trong mô hình.",
+      "gameAction": "Cho khóa các biến và chạy lại nếu có hai thay đổi; lưu cặp chạy hợp lệ vào sổ.",
+      "title": "Thử nghiệm thật công bằng"
+    },
+    {
+      "scenarioId": "45",
+      "day": 9,
+      "required": false,
+      "gradeBand": "8 (gợi ý)",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "K8-I"
+      ],
+      "sourceLocator": "K8-I C9 (dung dịch); tính C% tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Trong phòng thử ảo, hòa tan hoàn toàn 5 g chất màu mô phỏng vào 95 g nước, không hao hụt. Nồng độ phần trăm theo khối lượng là bao nhiêu?",
+      "grading": {
+        "type": "numeric",
+        "value": 5,
+        "unit": "%",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "5%; khối lượng dung dịch 100 g, C% = 5 ÷ 100 × 100%.",
+      "gameAction": "Cân mẫu và dung môi trên giao diện; không dùng hỗn hợp thật, không biến thành nước uống. Đây là C% theo khối lượng, không phải g/L.",
+      "title": "Phần nào là dung dịch?"
+    },
+    {
+      "scenarioId": "46",
+      "day": 10,
+      "required": true,
+      "gradeBand": "7",
+      "subject": "KHTN / Địa lí",
+      "level": "Thông hiểu",
+      "format": "tra sơ đồ",
+      "sourceIds": [
+        "K7-II"
+      ],
+      "sourceLocator": "K7-II C21 (đọc ký hiệu la bàn)",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Ở ô (2,2), bản đồ quy ước cột tăng về Đông, hàng tăng về Bắc. Trạm ở đúng một ô về Đông Bắc (NE). Chọn tọa độ trạm.",
+      "grading": {
+        "type": "coordinate",
+        "column": 3,
+        "row": 3
+      },
+      "solution": "(3,3); dịch một cột về Đông, một hàng về Bắc.",
+      "gameAction": "Xoay mặt la bàn rồi đặt chốt. Nếu mất chú thích giấy, bảng tại mốc hiện cùng quy ước.",
+      "title": "Tôi đang ở ô nào?"
+    },
+    {
+      "scenarioId": "47",
+      "day": 10,
+      "required": false,
+      "gradeBand": "8–9",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "số",
+      "sourceIds": [
+        "M8",
+        "M9"
+      ],
+      "sourceLocator": "M8 C18b (độ dài đường chéo); M9 C4 (tam giác vuông), phép tính tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Từ An đến mốc, độ lệch Đông là 60 m và độ lệch Bắc là 80 m. Nếu hai hướng vuông góc, khoảng cách đường thẳng là bao nhiêu?",
+      "grading": {
+        "type": "numeric",
+        "value": 100,
+        "unit": "m",
+        "absoluteTolerance": 0.0001
+      },
+      "solution": "100 m; căn bậc hai của 60² + 80². Không phải độ dài đường mòn.",
+      "gameAction": "Nối hai cạnh vuông trên lưới rồi kéo đường chéo.",
+      "title": "Đo đường chim bay"
+    },
+    {
+      "scenarioId": "48",
+      "day": 10,
+      "required": true,
+      "gradeBand": "6–7 (ôn)",
+      "subject": "Toán",
+      "level": "Vận dụng",
+      "format": "giờ",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; tính thời điểm lùi",
+      "sourceType": "originalEnrichment",
+      "prompt": "Hẹn lúc 16:20. Đường đi dự kiến 27 phút và cần dự phòng 8 phút. Muộn nhất phải rời mốc lúc nào?",
+      "grading": {
+        "type": "timeOfDay",
+        "value": "15:45"
+      },
+      "solution": "15:45; trừ tổng 35 phút.",
+      "gameAction": "Đặt đồng hồ và thấy khoảng đệm trên timeline; nếu lỡ vẫn có đường hẹn phụ.",
+      "title": "Đến trước giờ hẹn"
+    },
+    {
+      "scenarioId": "49",
+      "day": 10,
+      "required": false,
+      "gradeBand": "6–7 (gợi ý)",
+      "subject": "Địa lí",
+      "level": "Thông hiểu",
+      "format": "4 lựa chọn + thao tác",
+      "sourceIds": [],
+      "sourceLocator": "Tự soạn; đọc đường đồng mức",
+      "sourceType": "originalEnrichment",
+      "prompt": "Hai bản đồ cùng tỷ lệ, các đường liên tiếp chênh nhau 10 m. Ở sườn A, khoảng cách giữa hai đường là 1 cm trên bản đồ; ở B là 2,5 cm. Sườn nào dốc hơn?",
+      "grading": {
+        "type": "choice",
+        "correctOptionId": "A",
+        "options": [
+          {
+            "id": "A",
+            "text": "Sườn A"
+          },
+          {
+            "id": "B",
+            "text": "Sườn B"
+          },
+          {
+            "id": "C",
+            "text": "Như nhau"
+          },
+          {
+            "id": "D",
+            "text": "Không thể so vì số đường như nhau."
+          }
+        ]
+      },
+      "solution": "A; cùng độ chênh cao trên khoảng ngang ngắn hơn.",
+      "gameAction": "Xếp các lát cao độ và so hai mặt cắt; không dựa vào màu bản đồ.",
+      "title": "Từ bản đồ giấy thành mô hình"
+    },
+    {
+      "scenarioId": "50",
+      "day": 10,
+      "required": true,
+      "gradeBand": "7–8 (vận dụng)",
+      "subject": "KHTN",
+      "level": "Vận dụng",
+      "format": "tự luận ngắn",
+      "sourceIds": [
+        "K7-I"
+      ],
+      "sourceLocator": "K7-I C3 (phân tích và báo cáo); câu tổng kết tự soạn",
+      "sourceType": "dakLuaPattern",
+      "prompt": "Hai khung thử dưới cùng lực: không giằng lệch 9 cm, có giằng lệch 2 cm. Em chọn cấu hình nào cho mái, dựa trên bằng chứng gì?",
+      "grading": {
+        "type": "rubricReview"
+      },
+      "solution": "Khung có giằng; lệch ít hơn 7 cm dưới cùng điều kiện. Mức đạt tối thiểu: nêu lựa chọn và so đúng hai số đo.",
+      "gameAction": "Chọn cặp dữ liệu hoặc kết quả tương đương thật trong sổ. Mở huân chương sau khi nêu căn cứ; không đòi trùng câu chữ mẫu.",
+      "title": "Câu chuyện của một quyết định"
+    }
+  ],
+  "campaignDays": 10
+}

@@ -3,7 +3,7 @@ import { lessonHref, validStudyItem } from './study-items';
 
 export function studyPath(value: unknown): string {
   if (typeof value !== 'string') return '/home';
-  if (value === '/home' || value === '/tai-khoan') return value;
+  if (value === '/home' || value === '/tai-khoan' || value === '/game-sinh-ton') return value;
   const [path, query] = value.split('?');
   if (!query && path.startsWith('/mon-hoc/') && isSubjectId(path.slice('/mon-hoc/'.length))) return path;
   if (!path.startsWith('/bai-hoc/')) return '/home';
